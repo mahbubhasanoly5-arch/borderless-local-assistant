@@ -1,3 +1,15 @@
+# 0.9.3 clean travel layout
+
+- Reworked home around references: white/slate surfaces, turquoise accents, photo-first destination cards and compact controls.
+- Search/location controls scroll with content instead of consuming the top third of the screen.
+- Country directory filter remains available in a compact expandable section.
+- Native place details now have a large photo, clear description and bottom Maps/directions actions.
+- Saved/recent guides, language selection, worldwide search, location confirmation, rules, transit, students and checklist retained.
+- Hero now requests Mount Fuji photography rather than the previous Bali map.
+- Coordinated website palette and card styling.
+
+Static analysis passed before the detail screen refresh; final build and device review pending. No Store publication or complete functionality test claimed.
+
 # 0.9.2 travel design preparation
 
 - Reference-inspired destination cover, forest/lagoon colours, translucent photo cards and rounded controls.

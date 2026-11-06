@@ -201,3 +201,14 @@ footer span:nth-child(2){letter-spacing:0;font-size:9px}
 .android-download-button,.picker button{border-radius:24px}
 button:focus-visible,a:focus-visible{outline:3px solid #a66a28;outline-offset:4px}
 @media(max-width:650px){.hero-art{border-radius:26px}.search-panel{border-radius:22px}}
+
+/* Clean turquoise travel collection, shared with the native 0.9.3 layout. */
+:root{--paper:#f8fafb;--ink:#172434;--green:#149582;--green-dark:#116b61;--lime:#bfeee5;--line:#e8eef1;--muted:#667582;--serif:var(--sans)}
+.hero-copy h1{font-family:var(--sans);font-weight:750;letter-spacing:-.045em;font-size:clamp(38px,5vw,62px);line-height:1.06}
+.hero-copy h1 em{font-style:normal;color:var(--green)}
+.hero-art{border-radius:24px;box-shadow:0 18px 38px #163f3b12}
+.search-panel,.info-card{background:#fff;border:1px solid #e8eef1;box-shadow:0 8px 30px #1a3b4b05;border-radius:22px}
+.android-download{background:#ecf8f5;border-color:#def0ea}
+.android-download-button,.picker button{border-radius:12px}
+.recommendation-image{border-radius:16px;height:220px;object-fit:cover}
+.topbar{border-bottom-color:#e8eef1}

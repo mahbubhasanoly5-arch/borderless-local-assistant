@@ -8,7 +8,6 @@ import 'world_directory.dart';
 import 'city_visuals.dart';
 import 'travel_checklist.dart';
 import 'app_language.dart';
-import 'travel_style.dart';
 
 typedef OpenCity = void Function(
   BuildContext context,
@@ -26,7 +25,6 @@ class NativeHome extends StatefulWidget {
 }
 
 class _NativeHomeState extends State<NativeHome> {
-  static const _green = Color(0xff183e32);
   final _search = TextEditingController();
   final _scroll = ScrollController();
   List<Map<String, dynamic>> _cities = [];
@@ -109,9 +107,9 @@ class _NativeHomeState extends State<NativeHome> {
   String keyFor(Map<String, dynamic> c) =>
       c['directoryId'] as String? ?? '${c['country']}|${c['name']}';
   List<Map<String, dynamic>> get _available => {
-    for (final city in [..._cities, ..._storedDirectory, ..._directory])
-      keyFor(city): city,
-  }.values.toList();
+        for (final city in [..._cities, ..._storedDirectory, ..._directory])
+          keyFor(city): city,
+      }.values.toList();
   List<Map<String, dynamic>> _recordsFor(Set<String> keys) => _available
       .where((city) => city['directory'] == true && keys.contains(keyFor(city)))
       .toList();
@@ -363,8 +361,7 @@ class _NativeHomeState extends State<NativeHome> {
       List<String> recent = [];
       List<Map<String, dynamic>> records = [];
       try {
-        saved =
-            await ServerSettings.channel.invokeListMethod<String>(
+        saved = await ServerSettings.channel.invokeListMethod<String>(
               'getSavedCities',
             ) ??
             [];
@@ -374,8 +371,7 @@ class _NativeHomeState extends State<NativeHome> {
         /* Allows non-Android previews. */
       }
       try {
-        recent =
-            await ServerSettings.channel.invokeListMethod<String>(
+        recent = await ServerSettings.channel.invokeListMethod<String>(
               'getRecentCities',
             ) ??
             [];
@@ -480,754 +476,533 @@ class _NativeHomeState extends State<NativeHome> {
         _tab == 3
             ? 3
             : _tab == 4
-            ? 4
-            : _section,
+                ? 4
+                : _section,
       );
   }
 
-  Widget _photoCard(Map<String, dynamic> city, {double width = 258}) =>
+  Widget _photoCard(Map<String, dynamic> city, {double width = 244}) =>
       SizedBox(
         width: width,
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(30),
-          child: Stack(
-            children: [
-              CityPhoto(
-                city: city['name'] as String,
-                contextName: city['country'] as String,
-                height: 286,
-              ),
-              Positioned(
-                left: 12,
-                right: 12,
-                bottom: 12,
-                child: TravelGlass(
-                  padding: const EdgeInsets.all(15),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        city['country'] as String,
-                        style: const TextStyle(
-                          color: Color(0xffdfead9),
-                          fontSize: 12,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        city['name'] as String,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 25,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      SizedBox(
-                        width: double.infinity,
-                        child: FilledButton.icon(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: const Color(0xffdbedb5),
-                            foregroundColor: const Color(0xff183e32),
-                          ),
-                          onPressed: () => _open(city),
-                          icon: const Icon(Icons.north_east, size: 18),
-                          label: Text(t('Open guide', 'গাইড খোলো')),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Positioned(
-                right: 8,
-                top: 42,
-                child: IconButton.filledTonal(
-                  tooltip: t('Save guide', 'গাইড সেভ'),
-                  onPressed: () => _save(city),
-                  icon: Icon(
-                    _saved.contains(keyFor(city))
-                        ? Icons.bookmark
-                        : Icons.bookmark_border,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
+        child: Card(
+            margin: EdgeInsets.zero,
+            elevation: 0,
+            color: Colors.white,
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(24),
+                side: const BorderSide(color: Color(0xffedf0f2))),
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Stack(children: [
+                    CityPhoto(
+                        city: city['name'] as String,
+                        contextName: city['country'] as String,
+                        height: 174),
+                    Positioned(
+                        right: 10,
+                        top: 40,
+                        child: IconButton.filledTonal(
+                            style: IconButton.styleFrom(
+                                backgroundColor: Colors.white),
+                            tooltip: t('Save guide', 'গাইড সেভ'),
+                            onPressed: () => _save(city),
+                            icon: Icon(
+                                _saved.contains(keyFor(city))
+                                    ? Icons.bookmark
+                                    : Icons.bookmark_border,
+                                size: 21))),
+                  ]),
+                  Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(city['name'] as String,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: const TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.w700,
+                                    color: Color(0xff172434))),
+                            const SizedBox(height: 4),
+                            Text(city['country'] as String,
+                                style: const TextStyle(
+                                    color: Color(0xff7b8794), fontSize: 12)),
+                            const SizedBox(height: 14),
+                            SizedBox(
+                                width: double.infinity,
+                                child: FilledButton.icon(
+                                    onPressed: () => _open(city),
+                                    icon:
+                                        const Icon(Icons.north_east, size: 16),
+                                    label: Text(t('Open guide', 'গাইড খোলো')))),
+                          ])),
+                ])),
       );
-  Widget _journeyHero() => LayoutBuilder(
-    builder: (context, constraints) {
-      final largeText = MediaQuery.textScalerOf(context).scale(1) > 1.3;
-      final height = largeText ? 490.0 : 365.0;
-      return ClipRRect(
-        borderRadius: BorderRadius.circular(32),
-        child: SizedBox(
-          height: height,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              CityPhoto(city: 'Bali', contextName: 'Indonesia', height: height),
-              const DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0x15112f2d), Color(0xee112f2d)],
-                  ),
-                ),
-              ),
-              Positioned(
-                left: 20,
-                right: 20,
-                bottom: 20,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      children: [
-                        const Icon(
-                          Icons.explore_outlined,
-                          color: Color(0xffdbedb5),
-                          size: 18,
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            t('GO FAR. FEEL LOCAL.', 'দূরে যাও, আপন করে নাও।'),
-                            style: const TextStyle(
-                              color: Color(0xffdbedb5),
-                              letterSpacing: 1.2,
-                              fontWeight: FontWeight.w700,
-                              fontSize: 11,
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      t('Where will you go next?', 'এবার কোন পথে যাত্রা?'),
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: constraints.maxWidth < 340 ? 29 : 35,
-                        fontWeight: FontWeight.w800,
-                        height: 1.12,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      t(
-                        'Places, local life and a little more confidence.',
-                        'দর্শনীয় স্থান, স্থানীয় জীবন আর নিশ্চিন্তে পথচলা।',
-                      ),
+
+  Widget _searchField() => TextField(
+        controller: _search,
+        onChanged: (_) => setState(() {}),
+        onSubmitted: (_) => _world('search'),
+        textInputAction: TextInputAction.search,
+        decoration: InputDecoration(
+            hintText: t('Search city or country', 'শহর বা দেশ খোঁজো'),
+            prefixIcon: const Icon(Icons.search_rounded),
+            suffixIcon: _search.text.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: t('Clear', 'মুছো'),
+                    onPressed: () => setState(_search.clear),
+                    icon: const Icon(Icons.close)),
+            filled: true,
+            fillColor: const Color(0xfff3f6f8),
+            contentPadding:
+                const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+            border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(16),
+                borderSide: BorderSide.none)),
+      );
+
+  Widget _hero() => ClipRRect(
+      borderRadius: BorderRadius.circular(24),
+      child: CityPhoto(
+        city: 'Mount Fuji',
+        contextName: 'Japan',
+        height: MediaQuery.textScalerOf(context).scale(1) > 1.4 ? 300 : 220,
+        overlay: Positioned(
+            left: 20,
+            right: 20,
+            bottom: 18,
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(t('GO FAR. FEEL LOCAL.', 'দূরে যাও, আপন করে নাও।'),
                       style: const TextStyle(
-                        color: Color(0xffe2ebe5),
-                        height: 1.45,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    TravelGlass(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 10,
-                        vertical: 5,
-                      ),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: TextButton.icon(
-                          style: TextButton.styleFrom(
-                            foregroundColor: Colors.white,
-                            minimumSize: const Size(48, 48),
-                          ),
-                          onPressed: () => _changeTab(1),
-                          icon: const Icon(Icons.north_east),
-                          label: Text(
-                            t('Explore the world', 'পৃথিবীটা ঘুরে দেখো'),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    },
-  );
+                          color: Color(0xffb9f4e7),
+                          fontSize: 10,
+                          letterSpacing: 1.5,
+                          fontWeight: FontWeight.w700)),
+                  const SizedBox(height: 8),
+                  Text(t('Your next journey', 'তোমার পরের যাত্রা'),
+                      style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 27,
+                          height: 1.15,
+                          fontWeight: FontWeight.w800)),
+                  const SizedBox(height: 12),
+                  FilledButton.icon(
+                      onPressed: () => _changeTab(1),
+                      icon: const Icon(Icons.north_east, size: 17),
+                      label:
+                          Text(t('Explore the world', 'পৃথিবীটা ঘুরে দেখো'))),
+                ])),
+      ));
+
   @override
   Widget build(BuildContext context) {
     final countries = _countryCodes.keys.toList()..sort();
     final query = _search.text.trim().toLowerCase();
-    final available = _available;
-    final filtered = available
-        .where(
-          (c) =>
-              (_country.isEmpty || c['country'] == _country) &&
-              (_tab != 2 || _saved.contains(keyFor(c))) &&
-              '${c['name']} ${c['alternateName'] ?? ''} ${c['country']} ${c['region']} ${c['admin'] ?? ''}'
-                  .toLowerCase()
-                  .contains(query),
-        )
+    final filtered = _available
+        .where((c) =>
+            (_country.isEmpty || c['country'] == _country) &&
+            (_tab != 2 || _saved.contains(keyFor(c))) &&
+            '${c['name']} ${c['alternateName'] ?? ''} ${c['country']} ${c['region']} ${c['admin'] ?? ''}'
+                .toLowerCase()
+                .contains(query))
         .toList();
     final titles = [
       t('Your next journey', 'তোমার পরের যাত্রা'),
       t('Explore destinations', 'গন্তব্য খুঁজো'),
       t('Saved guides', 'সেভ করা গাইড'),
       t('Know before you go', 'যাওয়ার আগে জেনে নাও'),
-      t('Study abroad', 'বিদেশে পড়াশোনা'),
+      t('Study abroad', 'বিদেশে পড়াশোনা')
     ];
     return Scaffold(
       appBar: AppBar(
-        title: const Text(
-          'Borderless Local',
-          style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18),
-        ),
+        toolbarHeight: 56,
+        titleSpacing: 20,
+        title: Row(mainAxisSize: MainAxisSize.min, children: [
+          const Icon(Icons.explore, color: Color(0xff24b9a5), size: 24),
+          const SizedBox(width: 8),
+          const Text('Borderless',
+              style: TextStyle(fontWeight: FontWeight.w800, fontSize: 19))
+        ]),
         actions: [
           PopupMenuButton<String>(
-            tooltip: t('Language', 'ভাষা'),
-            onSelected: (value) {
-              _chooseLanguage(value);
-            },
-            itemBuilder: (_) => [
-              for (final entry in AppLanguage.names.entries)
-                CheckedPopupMenuItem(
-                  value: entry.key,
-                  checked: AppLanguage.code == entry.key,
-                  child: Text(entry.value),
-                ),
-            ],
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Row(
-                children: [
-                  const Icon(Icons.language, size: 20),
-                  const SizedBox(width: 4),
-                  Text(AppLanguage.names[AppLanguage.code] ?? 'English'),
-                  const Icon(Icons.arrow_drop_down),
-                ],
-              ),
-            ),
-          ),
-          IconButton(
-            onPressed: _settings,
-            tooltip: t('Settings', 'সেটিংস'),
-            icon: const Icon(Icons.tune_rounded),
-          ),
-        ],
-        bottom: PreferredSize(
-          preferredSize: const Size.fromHeight(132),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-            child: Column(
-              children: [
-                TextField(
-                  controller: _search,
-                  onChanged: (_) => setState(() {}),
-                  textInputAction: TextInputAction.search,
-                  onSubmitted: (_) => _world('search'),
-                  decoration: InputDecoration(
-                    labelText: t('Search city or country', 'শহর বা দেশ খোঁজো'),
-                    hintText: t(
-                      'Osaka, Dhaka, London…',
-                      'Osaka, Dhaka, London…',
-                    ),
-                    prefixIcon: const Icon(Icons.search_rounded),
-                    suffixIcon: _search.text.isEmpty
-                        ? null
-                        : IconButton(
-                            tooltip: t('Clear', 'মুছো'),
-                            icon: const Icon(Icons.close),
-                            onPressed: () => setState(_search.clear),
-                          ),
-                    filled: true,
-                    fillColor: Colors.white,
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(18),
-                      borderSide: BorderSide.none,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Row(
-                  children: [
-                    Expanded(
-                      child: FilledButton.icon(
-                        onPressed: _locating ? null : () => _world('location'),
-                        icon: Icon(
-                          _locating ? Icons.hourglass_top : Icons.my_location,
-                          size: 18,
-                        ),
-                        label: Text(
-                          _locating
-                              ? t('Locating…', 'অবস্থান খুঁজছি…')
-                              : t('Use my location', 'আমার অবস্থান'),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        onPressed: () => _world('search'),
-                        icon: const Icon(Icons.public, size: 18),
-                        label: Text(
-                          t('World search', 'বিশ্বজুড়ে খোঁজো'),
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
+              tooltip: t('Language', 'ভাষা'),
+              onSelected: _chooseLanguage,
+              itemBuilder: (_) => [
+                    for (final entry in AppLanguage.names.entries)
+                      CheckedPopupMenuItem(
+                          value: entry.key,
+                          checked: AppLanguage.code == entry.key,
+                          child: Text(entry.value))
                   ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: _changeTab,
-        destinations: [
-          NavigationDestination(
-            icon: const Icon(Icons.home_outlined),
-            selectedIcon: const Icon(Icons.home_rounded),
-            label: t('Home', 'হোম'),
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.travel_explore),
-            label: t('Explore', 'খুঁজো'),
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.bookmark_border),
-            selectedIcon: const Icon(Icons.bookmark),
-            label: t('Saved', 'সেভ'),
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.fact_check_outlined),
-            label: t('Rules', 'নিয়ম'),
-          ),
-          NavigationDestination(
-            icon: const Icon(Icons.school_outlined),
-            label: t('Students', 'শিক্ষার্থী'),
-          ),
+              child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: Row(children: [
+                    const Icon(Icons.language, size: 19),
+                    const SizedBox(width: 4),
+                    Text(AppLanguage.names[AppLanguage.code] ?? 'English',
+                        style: const TextStyle(fontSize: 12)),
+                    const Icon(Icons.expand_more, size: 16)
+                  ]))),
+          IconButton(
+              onPressed: _settings,
+              tooltip: t('Settings', 'সেটিংস'),
+              icon: const Icon(Icons.tune_rounded, size: 21)),
         ],
       ),
+      bottomNavigationBar: Container(
+          decoration: const BoxDecoration(
+              color: Colors.white,
+              border: Border(top: BorderSide(color: Color(0xffedf0f2)))),
+          child: NavigationBar(
+              height: 68,
+              selectedIndex: _tab,
+              onDestinationSelected: _changeTab,
+              destinations: [
+                NavigationDestination(
+                    icon: const Icon(Icons.home_outlined),
+                    selectedIcon: const Icon(Icons.home_rounded),
+                    label: t('Home', 'হোম')),
+                NavigationDestination(
+                    icon: const Icon(Icons.travel_explore),
+                    label: t('Explore', 'খুঁজো')),
+                NavigationDestination(
+                    icon: const Icon(Icons.bookmark_border),
+                    selectedIcon: const Icon(Icons.bookmark),
+                    label: t('Saved', 'সেভ')),
+                NavigationDestination(
+                    icon: const Icon(Icons.fact_check_outlined),
+                    label: t('Rules', 'নিয়ম')),
+                NavigationDestination(
+                    icon: const Icon(Icons.school_outlined),
+                    label: t('Students', 'শিক্ষার্থী')),
+              ])),
       body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 760),
-            child: CustomScrollView(
-              controller: _scroll,
-              slivers: [
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          t('GO FAR. FEEL LOCAL.', 'দূরে যাও, আপন করে নাও।'),
-                          style: const TextStyle(
-                            fontSize: 11,
-                            letterSpacing: 1.5,
-                            color: _green,
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          titles[_tab],
-                          style: const TextStyle(
-                            fontSize: 29,
-                            height: 1.15,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                        if (!['bn', 'en'].contains(AppLanguage.code))
-                          Padding(
-                            padding: const EdgeInsets.only(top: 8),
-                            child: Text(
-                              t(
-                                'Interface language only. Guide content may be in English.',
-                                'শুধু interface-এর ভাষা বদলাবে। Guide-এর লেখা English-এ থাকতে পারে।',
-                              ),
-                              style: const TextStyle(fontSize: 12),
-                            ),
-                          ),
-                        if (_tab == 0) ...[
-                          const SizedBox(height: 20),
-                          _journeyHero(),
-                        ],
-                        if (_tab == 3 || _tab == 4) ...[
-                          const SizedBox(height: 12),
-                          Text(
-                            _tab == 3
-                                ? t(
-                                    'Choose a city for rules, local customs and official sources.',
-                                    'শহর বেছে নিয়ম, স্থানীয় আচরণ ও সরকারি সূত্র দেখো।',
-                                  )
-                                : t(
-                                    'Visa, work permission and settling into student life. Choose your destination.',
-                                    'Visa, কাজের অনুমতি ও শিক্ষার্থী জীবন—গন্তব্য বেছে শুরু করো।',
-                                  ),
-                            style: const TextStyle(height: 1.5),
-                          ),
-                        ],
-                        const SizedBox(height: 16),
-                        Text(
-                          t(
-                            'Your journey starts with a place. Pick a country or search worldwide.',
-                            'একটি গন্তব্য থেকেই শুরু। দেশ বেছে নাও, অথবা বিশ্বজুড়ে খোঁজো।',
-                          ),
-                          style: const TextStyle(
-                            height: 1.5,
-                            color: Color(0xff5d6e65),
-                          ),
-                        ),
-                        const SizedBox(height: 12),
-                        DropdownButtonFormField<String>(
-                          key: ValueKey(_tab),
-                          initialValue: _country,
-                          isExpanded: true,
-                          decoration: InputDecoration(
-                            labelText: t('Country', 'দেশ'),
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(16),
-                            ),
-                          ),
-                          items: [
-                            DropdownMenuItem(
-                              value: '',
-                              child: Text(
-                                t('All curated guides', 'বাছাই করা সব গাইড'),
-                              ),
-                            ),
-                            ...countries.map(
-                              (c) => DropdownMenuItem(value: c, child: Text(c)),
-                            ),
-                          ],
-                          onChanged: (v) => _selectCountry(v ?? ''),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          t(
-                            'Select a country to load every entry available in its bundled GeoNames directory. This source does not include every settlement.',
-                            'দেশ বাছলে bundled GeoNames directory-র সব entry লোড হবে। এই source-এ প্রতিটি ছোট বসতি নেই।',
-                          ),
-                          style: const TextStyle(fontSize: 12, height: 1.4),
-                        ),
-                        if (_directoryLoading)
-                          const Padding(
-                            padding: EdgeInsets.all(12),
-                            child: LinearProgressIndicator(),
-                          ),
-                        if (_directoryError != null) Text(_directoryError!),
-                        const SizedBox(height: 18),
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 8,
-                          children: [
-                            for (final category in [
-                              (
-                                0,
-                                Icons.landscape_outlined,
-                                t('Places', 'ঘোরাঘুরি'),
-                              ),
-                              (
-                                1,
-                                Icons.restaurant_outlined,
-                                t('Food', 'খাবার'),
-                              ),
-                              (
-                                2,
-                                Icons.train_outlined,
-                                t('Transport', 'যাতায়াত'),
-                              ),
-                              (
-                                3,
-                                Icons.fact_check_outlined,
-                                t('Rules', 'নিয়ম'),
-                              ),
-                              (
-                                4,
-                                Icons.school_outlined,
-                                t('Students', 'শিক্ষার্থী'),
-                              ),
-                            ])
-                              ChoiceChip(
-                                avatar: Icon(category.$2, size: 18),
-                                label: Text(category.$3),
-                                selected:
-                                    (_tab == 3
-                                        ? 3
-                                        : _tab == 4
-                                        ? 4
-                                        : _section) ==
-                                    category.$1,
-                                onSelected: (_) => setState(() {
-                                  _section = category.$1;
-                                  _tab = category.$1 == 3
-                                      ? 3
-                                      : category.$1 == 4
-                                      ? 4
-                                      : 1;
-                                }),
-                              ),
-                          ],
-                        ),
-                        if (_tab == 0 && filtered.isNotEmpty) ...[
-                          const SizedBox(height: 22),
-                          Text(
-                            t(
-                              'Find your next favourite place',
-                              'পরের প্রিয় গন্তব্য খুঁজে নাও',
-                            ),
-                            style: const TextStyle(
-                              fontWeight: FontWeight.w800,
-                              fontSize: 20,
-                            ),
-                          ),
-                          const SizedBox(height: 12),
-                          SizedBox(
-                            height: 286,
-                            child: ListView.separated(
-                              scrollDirection: Axis.horizontal,
-                              itemCount: filtered.take(8).length,
-                              separatorBuilder: (_, index) =>
-                                  const SizedBox(width: 12),
-                              itemBuilder: (_, index) =>
-                                  _photoCard(filtered[index]),
-                            ),
-                          ),
-                          if (_recent.isNotEmpty) ...[
-                            const SizedBox(height: 22),
-                            Text(
-                              t('Recently opened', 'সম্প্রতি দেখা'),
-                              style: const TextStyle(
-                                fontWeight: FontWeight.w800,
-                                fontSize: 20,
-                              ),
-                            ),
-                            const SizedBox(height: 10),
-                            Wrap(
-                              spacing: 8,
-                              children: [
-                                for (final key in _recent)
-                                  for (final city in _available.where(
-                                    (city) => keyFor(city) == key,
-                                  ))
-                                    ActionChip(
-                                      avatar: const Icon(
-                                        Icons.history,
-                                        size: 17,
-                                      ),
-                                      label: Text(city['name'] as String),
-                                      onPressed: () => _open(city),
-                                    ),
-                              ],
-                            ),
-                          ],
-                          const SizedBox(height: 16),
-                          Card(
-                            color: const Color(0xffe2e9d5),
-                            child: ListTile(
-                              contentPadding: const EdgeInsets.all(16),
-                              leading: const Icon(
-                                Icons.luggage_outlined,
-                                size: 32,
-                              ),
-                              title: Text(
-                                t(
-                                  'Ready for take-off?',
-                                  'যাত্রার জন্য প্রস্তুত?',
-                                ),
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              subtitle: Text(
-                                t(
-                                  'Your personal trip checklist',
-                                  'তোমার ব্যক্তিগত প্রস্তুতির checklist',
-                                ),
-                              ),
-                              trailing: const Icon(Icons.arrow_forward),
-                              onTap: () => Navigator.of(context).push(
-                                MaterialPageRoute<void>(
-                                  builder: (_) => TravelChecklist(bangla: _bn),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                        const SizedBox(height: 20),
-                        Text(
-                          t(
-                            '${filtered.length} cities and guides',
-                            '${filtered.length}টি city ও guide',
-                          ),
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        if (_tab == 2 && filtered.isEmpty)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 26),
-                            child: Text(
-                              t(
-                                'Tap the bookmark beside a city to keep its guide here.',
-                                'শহরের পাশের bookmark চাপলে গাইড এখানে থাকবে।',
-                              ),
-                            ),
-                          ),
-                        if (!_loading && filtered.isEmpty && _tab != 2)
-                          Padding(
+          child: Center(
+              child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1040),
+                  child: CustomScrollView(controller: _scroll, slivers: [
+                    SliverToBoxAdapter(
+                        child: Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                            child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  if (_tab != 0) ...[
+                                    Text(titles[_tab],
+                                        style: const TextStyle(
+                                            fontSize: 26,
+                                            fontWeight: FontWeight.w800,
+                                            letterSpacing: -.6)),
+                                    const SizedBox(height: 16)
+                                  ],
+                                  _searchField(),
+                                  const SizedBox(height: 10),
+                                  Wrap(spacing: 8, runSpacing: 4, children: [
+                                    TextButton.icon(
+                                        onPressed: _locating
+                                            ? null
+                                            : () => _world('location'),
+                                        icon: Icon(
+                                            _locating
+                                                ? Icons.hourglass_top
+                                                : Icons.my_location,
+                                            size: 17),
+                                        label: Text(_locating
+                                            ? t('Locating…', 'অবস্থান খুঁজছি…')
+                                            : t('Use my location',
+                                                'আমার অবস্থান'))),
+                                    TextButton.icon(
+                                        onPressed: () => _world('search'),
+                                        icon:
+                                            const Icon(Icons.public, size: 17),
+                                        label: Text(t('World search',
+                                            'বিশ্বজুড়ে খোঁজো'))),
+                                  ]),
+                                  const SizedBox(height: 12),
+                                  if (_tab == 0 &&
+                                      query.isEmpty &&
+                                      _country.isEmpty) ...[
+                                    _hero(),
+                                    const SizedBox(height: 24)
+                                  ],
+                                  if (!['bn', 'en'].contains(AppLanguage.code))
+                                    Padding(
+                                        padding:
+                                            const EdgeInsets.only(bottom: 12),
+                                        child: Text(
+                                            t('Interface language only. Guide content may be in English.',
+                                                'শুধু interface-এর ভাষা বদলাবে। Guide-এর লেখা English-এ থাকতে পারে।'),
+                                            style: const TextStyle(
+                                                fontSize: 12,
+                                                color: Color(0xff6c7885)))),
+                                  SingleChildScrollView(
+                                      scrollDirection: Axis.horizontal,
+                                      child: Row(children: [
+                                        for (final category in [
+                                          (
+                                            0,
+                                            Icons.landscape_outlined,
+                                            t('Places', 'ঘোরাঘুরি')
+                                          ),
+                                          (
+                                            1,
+                                            Icons.restaurant_outlined,
+                                            t('Food', 'খাবার')
+                                          ),
+                                          (
+                                            2,
+                                            Icons.train_outlined,
+                                            t('Transport', 'যাতায়াত')
+                                          ),
+                                          (
+                                            3,
+                                            Icons.fact_check_outlined,
+                                            t('Rules', 'নিয়ম')
+                                          ),
+                                          (
+                                            4,
+                                            Icons.school_outlined,
+                                            t('Students', 'শিক্ষার্থী')
+                                          )
+                                        ])
+                                          Padding(
+                                              padding: const EdgeInsets.only(
+                                                  right: 8),
+                                              child: ChoiceChip(
+                                                  label: Text(category.$3),
+                                                  avatar: Icon(category.$2,
+                                                      size: 17),
+                                                  selected: (_tab == 3
+                                                          ? 3
+                                                          : _tab == 4
+                                                              ? 4
+                                                              : _section) ==
+                                                      category.$1,
+                                                  onSelected: (_) =>
+                                                      setState(() {
+                                                        _section = category.$1;
+                                                        _tab = category.$1 == 3
+                                                            ? 3
+                                                            : category.$1 == 4
+                                                                ? 4
+                                                                : 1;
+                                                      }))),
+                                      ])),
+                                  const SizedBox(height: 16),
+                                  ExpansionTile(
+                                      tilePadding: EdgeInsets.zero,
+                                      childrenPadding:
+                                          const EdgeInsets.only(bottom: 16),
+                                      initiallyExpanded: _country.isNotEmpty,
+                                      title: Text(
+                                          _country.isEmpty
+                                              ? t('Choose a country',
+                                                  'দেশ বেছে নাও')
+                                              : _country,
+                                          style: const TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w600)),
+                                      leading:
+                                          const Icon(Icons.public, size: 20),
+                                      children: [
+                                        DropdownButtonFormField<String>(
+                                            initialValue: _country,
+                                            isExpanded: true,
+                                            decoration: const InputDecoration(
+                                                border: OutlineInputBorder()),
+                                            items: [
+                                              DropdownMenuItem(
+                                                  value: '',
+                                                  child: Text(t(
+                                                      'All curated guides',
+                                                      'বাছাই করা সব গাইড'))),
+                                              ...countries.map((c) =>
+                                                  DropdownMenuItem(
+                                                      value: c, child: Text(c)))
+                                            ],
+                                            onChanged: (v) =>
+                                                _selectCountry(v ?? '')),
+                                        const SizedBox(height: 8),
+                                        Text(
+                                            t('Country directories use GeoNames; not every settlement is included.',
+                                                'দেশের তালিকা GeoNames থেকে; প্রতিটি ছোট বসতি এতে নেই।'),
+                                            style:
+                                                const TextStyle(fontSize: 12)),
+                                      ]),
+                                  if (_directoryLoading)
+                                    const LinearProgressIndicator(),
+                                  if (_directoryError != null)
+                                    Text(_directoryError!),
+                                  if (_tab == 3 || _tab == 4)
+                                    Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 12),
+                                        child: Text(_tab == 3
+                                            ? t('Choose a city for rules, local customs and official sources.',
+                                                'শহর বেছে নিয়ম, স্থানীয় আচরণ ও সরকারি সূত্র দেখো।')
+                                            : t('Visa, work permission and settling into student life. Choose your destination.',
+                                                'Visa, কাজের অনুমতি ও শিক্ষার্থী জীবন—গন্তব্য বেছে শুরু করো।'))),
+                                  if (_tab == 0 && filtered.isNotEmpty) ...[
+                                    const SizedBox(height: 12),
+                                    Row(children: [
+                                      Expanded(
+                                          child: Text(
+                                              t('Find your next favourite place',
+                                                  'পরের প্রিয় গন্তব্য খুঁজে নাও'),
+                                              style: const TextStyle(
+                                                  fontWeight: FontWeight.w800,
+                                                  fontSize: 20))),
+                                      TextButton(
+                                          onPressed: () => _changeTab(1),
+                                          child: Text(t('Explore', 'খুঁজো')))
+                                    ]),
+                                    const SizedBox(height: 12),
+                                    SizedBox(
+                                        height: MediaQuery.textScalerOf(context)
+                                                    .scale(1) >
+                                                1.3
+                                            ? 410
+                                            : 326,
+                                        child: ListView.separated(
+                                            scrollDirection: Axis.horizontal,
+                                            itemCount: filtered.take(8).length,
+                                            separatorBuilder: (_, index) =>
+                                                const SizedBox(width: 14),
+                                            itemBuilder: (_, index) =>
+                                                _photoCard(filtered[index]))),
+                                    const SizedBox(height: 18),
+                                    Card(
+                                        color: const Color(0xffeaf9f5),
+                                        elevation: 0,
+                                        child: ListTile(
+                                            leading: const Icon(
+                                                Icons.luggage_outlined),
+                                            title: Text(t(
+                                                'Ready for take-off?', 'যাত্রার জন্য প্রস্তুত?')),
+                                            subtitle: Text(t(
+                                                'Your personal trip checklist',
+                                                'তোমার ব্যক্তিগত প্রস্তুতির checklist')),
+                                            trailing: const Icon(
+                                                Icons.arrow_forward,
+                                                size: 20),
+                                            onTap: () => Navigator.of(context)
+                                                .push(MaterialPageRoute<void>(
+                                                    builder: (_) => TravelChecklist(bangla: _bn))))),
+                                    if (_recent.isNotEmpty) ...[
+                                      const SizedBox(height: 16),
+                                      Text(
+                                          t('Recently opened', 'সম্প্রতি দেখা'),
+                                          style: const TextStyle(
+                                              fontWeight: FontWeight.w700)),
+                                      Wrap(spacing: 8, children: [
+                                        for (final key in _recent)
+                                          for (final city in _available.where(
+                                              (city) => keyFor(city) == key))
+                                            ActionChip(
+                                                label: Text(
+                                                    city['name'] as String),
+                                                onPressed: () => _open(city))
+                                      ])
+                                    ],
+                                  ],
+                                  const SizedBox(height: 24),
+                                  Text(
+                                      t('${filtered.length} cities and guides',
+                                          '${filtered.length}টি city ও guide'),
+                                      style: const TextStyle(
+                                          fontSize: 17,
+                                          fontWeight: FontWeight.w700)),
+                                  const SizedBox(height: 12),
+                                  if (!_loading && filtered.isEmpty)
+                                    Padding(
+                                        padding: const EdgeInsets.symmetric(
+                                            vertical: 24),
+                                        child: Text(_tab == 2
+                                            ? t('Tap the bookmark beside a city to keep its guide here.',
+                                                'শহরের পাশের bookmark চাপলে গাইড এখানে থাকবে।')
+                                            : t('No matching city. Try another name.',
+                                                'কোনো শহর মেলেনি। অন্য নাম দিয়ে খোঁজো।'))),
+                                  if (_error != null)
+                                    TextButton(
+                                        onPressed: _load, child: Text(_error!)),
+                                  if (_loading)
+                                    const Center(
+                                        child: CircularProgressIndicator()),
+                                ]))),
+                    SliverPadding(
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
+                        sliver: SliverList.builder(
+                            itemCount: filtered.length,
+                            itemBuilder: (context, index) {
+                              final city = filtered[index];
+                              return Padding(
+                                  padding: const EdgeInsets.only(bottom: 12),
+                                  child: Card(
+                                      margin: EdgeInsets.zero,
+                                      elevation: 0,
+                                      color: Colors.white,
+                                      shape: RoundedRectangleBorder(
+                                          borderRadius:
+                                              BorderRadius.circular(20),
+                                          side: const BorderSide(
+                                              color: Color(0xffedf0f2))),
+                                      child: ListTile(
+                                          contentPadding:
+                                              const EdgeInsets.all(12),
+                                          leading: SizedBox(
+                                              width: 76,
+                                              height: 72,
+                                              child: ClipRRect(
+                                                  borderRadius:
+                                                      BorderRadius.circular(14),
+                                                  child: CityPhoto(
+                                                      city: city['name']
+                                                          as String,
+                                                      contextName:
+                                                          city['country']
+                                                              as String,
+                                                      height: 72,
+                                                      compact: true))),
+                                          title: Text(city['name'] as String,
+                                              style: const TextStyle(
+                                                  fontWeight: FontWeight.w700)),
+                                          subtitle: Text('${city['country']} · ${city['directory'] == true ? city['admin'] : city['region']}'),
+                                          onTap: () => _open(city),
+                                          trailing: IconButton(tooltip: t('Save guide', 'গাইড সেভ'), onPressed: () => _save(city), icon: Icon(_saved.contains(keyFor(city)) ? Icons.bookmark : Icons.bookmark_border, color: const Color(0xff24b9a5))))));
+                            })),
+                    SliverToBoxAdapter(
+                        child: Padding(
                             padding: const EdgeInsets.all(20),
-                            child: Text(
-                              t(
-                                'No matching city. Try another name.',
-                                'কোনো শহর মেলেনি। অন্য নাম দিয়ে খোঁজো।',
-                              ),
-                            ),
-                          ),
-                        if (_error != null)
-                          Column(
-                            children: [
-                              Text(_error!),
+                            child: Column(children: [
+                              Text(
+                                  t('Core city guides stay on your phone. Current rules, online photos and maps may need internet.',
+                                      'মূল সিটি গাইড ফোনে থাকে। হালনাগাদ নিয়ম, online ছবি ও maps-এর জন্য internet লাগতে পারে।'),
+                                  style: const TextStyle(
+                                      fontSize: 12, color: Color(0xff6c7885))),
+                              TextButton.icon(
+                                  onPressed: () => _world('search'),
+                                  icon: const Icon(Icons.public, size: 17),
+                                  label: Text(t('Full world city directory',
+                                      'সম্পূর্ণ world city directory'))),
                               TextButton(
-                                onPressed: _load,
-                                child: Text(t('Try again', 'আবার চেষ্টা')),
-                              ),
-                            ],
-                          ),
-                        if (_loading)
-                          const Padding(
-                            padding: EdgeInsets.all(30),
-                            child: Center(child: CircularProgressIndicator()),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-                SliverList.builder(
-                  itemCount: filtered.length,
-                  itemBuilder: (context, index) {
-                    final city = filtered[index];
-                    return Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                      child: Card(
-                        margin: EdgeInsets.zero,
-                        elevation: 0,
-                        color: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(22),
-                        ),
-                        child: ListTile(
-                          contentPadding: const EdgeInsets.symmetric(
-                            horizontal: 16,
-                            vertical: 10,
-                          ),
-                          leading: SizedBox(
-                            width: 76,
-                            height: 72,
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(14),
-                              child: CityPhoto(
-                                city: city['name'] as String,
-                                contextName: city['country'] as String,
-                                height: 72,
-                                compact: true,
-                              ),
-                            ),
-                          ),
-                          title: Text(
-                            city['name'] as String,
-                            style: const TextStyle(fontWeight: FontWeight.w700),
-                          ),
-                          subtitle: Text(
-                            '${city['country']} · ${city['directory'] == true ? '${city['admin']} · GeoNames directory' : city['region']}',
-                          ),
-                          onTap: () => _open(city),
-                          trailing: IconButton(
-                            tooltip: _saved.contains(keyFor(city))
-                                ? t('Remove saved guide', 'সেভ থেকে সরাও')
-                                : t('Save guide', 'গাইড সেভ করো'),
-                            onPressed: () => _save(city),
-                            icon: Icon(
-                              _saved.contains(keyFor(city))
-                                  ? Icons.bookmark_rounded
-                                  : Icons.bookmark_border_rounded,
-                              color: _green,
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
-                    child: Column(
-                      children: [
-                        Text(
-                          t(
-                            'Core city guides stay on your phone. Current rules, online photos and maps may need internet.',
-                            'মূল সিটি গাইড ফোনে থাকে। হালনাগাদ নিয়ম, online ছবি ও maps-এর জন্য internet লাগতে পারে।',
-                          ),
-                          style: const TextStyle(
-                            fontSize: 12,
-                            height: 1.5,
-                            color: Color(0xff5d6e65),
-                          ),
-                        ),
-                        TextButton(
-                          onPressed: () async {
-                            try {
-                              await ServerSettings.channel.invokeMethod<void>(
-                                'openExternalUrl',
-                                'https://www.geonames.org/',
-                              );
-                            } catch (_) {
-                              if (context.mounted)
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Text(
-                                      t(
-                                        'Could not open source.',
-                                        'Source খোলা যায়নি।',
-                                      ),
-                                    ),
-                                  ),
-                                );
-                            }
-                          },
-                          child: const Text(
-                            'City directory: GeoNames · CC BY 4.0',
-                          ),
-                        ),
-                        TextButton.icon(
-                          onPressed: () => _world('search'),
-                          icon: const Icon(Icons.public),
-                          label: Text(
-                            t(
-                              'Full world city directory',
-                              'সম্পূর্ণ world city directory',
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
+                                  onPressed: () async {
+                                    try {
+                                      await ServerSettings.channel
+                                          .invokeMethod<void>('openExternalUrl',
+                                              'https://www.geonames.org/');
+                                    } catch (_) {}
+                                  },
+                                  child: const Text('GeoNames · CC BY 4.0',
+                                      style: TextStyle(fontSize: 11))),
+                            ]))),
+                  ])))),
     );
   }
 }
