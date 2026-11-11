@@ -1,3 +1,5 @@
+import 'travel_cover.dart';
+import 'practical_guides.dart';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -487,10 +489,10 @@ class _NativeHomeState extends State<NativeHome> {
         child: Card(
             margin: EdgeInsets.zero,
             elevation: 0,
-            color: Colors.white,
+            color: const Color(0xffffedce),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(24),
-                side: const BorderSide(color: Color(0xffedf0f2))),
+                side: const BorderSide(color: Color(0xffddb078))),
             clipBehavior: Clip.antiAlias,
             child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -525,11 +527,11 @@ class _NativeHomeState extends State<NativeHome> {
                                 style: const TextStyle(
                                     fontSize: 20,
                                     fontWeight: FontWeight.w700,
-                                    color: Color(0xff172434))),
+                                    color: Color(0xff4d2b17))),
                             const SizedBox(height: 4),
                             Text(city['country'] as String,
                                 style: const TextStyle(
-                                    color: Color(0xff7b8794), fontSize: 12)),
+                                    color: Color(0xff815a3b), fontSize: 12)),
                             const SizedBox(height: 14),
                             SizedBox(
                                 width: double.infinity,
@@ -557,7 +559,7 @@ class _NativeHomeState extends State<NativeHome> {
                     onPressed: () => setState(_search.clear),
                     icon: const Icon(Icons.close)),
             filled: true,
-            fillColor: const Color(0xfff3f6f8),
+            fillColor: const Color(0xfffff0d8),
             contentPadding:
                 const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
             border: OutlineInputBorder(
@@ -565,41 +567,28 @@ class _NativeHomeState extends State<NativeHome> {
                 borderSide: BorderSide.none)),
       );
 
-  Widget _hero() => ClipRRect(
-      borderRadius: BorderRadius.circular(24),
-      child: CityPhoto(
-        city: 'Mount Fuji',
-        contextName: 'Japan',
-        height: MediaQuery.textScalerOf(context).scale(1) > 1.4 ? 300 : 220,
-        overlay: Positioned(
-            left: 20,
-            right: 20,
-            bottom: 18,
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(t('GO FAR. FEEL LOCAL.', 'দূরে যাও, আপন করে নাও।'),
-                      style: const TextStyle(
-                          color: Color(0xffb9f4e7),
-                          fontSize: 10,
-                          letterSpacing: 1.5,
-                          fontWeight: FontWeight.w700)),
-                  const SizedBox(height: 8),
-                  Text(t('Your next journey', 'তোমার পরের যাত্রা'),
-                      style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 27,
-                          height: 1.15,
-                          fontWeight: FontWeight.w800)),
-                  const SizedBox(height: 12),
-                  FilledButton.icon(
-                      onPressed: () => _changeTab(1),
-                      icon: const Icon(Icons.north_east, size: 17),
-                      label:
-                          Text(t('Explore the world', 'পৃথিবীটা ঘুরে দেখো'))),
-                ])),
-      ));
+  Widget _hero() => TravelCover(onExplore: () => _changeTab(1));
+
+  Widget _guideShortcuts() => Padding(
+        padding: const EdgeInsets.symmetric(vertical: 14),
+        child: Wrap(spacing: 10, runSpacing: 10, children: [
+          FilledButton.tonalIcon(
+              onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                      builder: (_) => PracticalGuidePage(
+                          topic: GuideTopic.local, country: _country))),
+              icon: const Icon(Icons.explore_outlined, size: 19),
+              label: Text(t('Local guide', 'স্থানীয় গাইড'))),
+          FilledButton.tonalIcon(
+              onPressed: () => _changeTab(3),
+              icon: const Icon(Icons.fact_check_outlined, size: 19),
+              label: Text(t('Rules', 'নিয়ম'))),
+          FilledButton.tonalIcon(
+              onPressed: () => _changeTab(4),
+              icon: const Icon(Icons.school_outlined, size: 19),
+              label: Text(t('Students', 'শিক্ষার্থী'))),
+        ]),
+      );
 
   @override
   Widget build(BuildContext context) {
@@ -625,7 +614,7 @@ class _NativeHomeState extends State<NativeHome> {
         toolbarHeight: 56,
         titleSpacing: 20,
         title: Row(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.explore, color: Color(0xff24b9a5), size: 24),
+          const Icon(Icons.explore, color: Color(0xffbf650c), size: 24),
           const SizedBox(width: 8),
           const Text('Borderless',
               style: TextStyle(fontWeight: FontWeight.w800, fontSize: 19))
@@ -658,8 +647,8 @@ class _NativeHomeState extends State<NativeHome> {
       ),
       bottomNavigationBar: Container(
           decoration: const BoxDecoration(
-              color: Colors.white,
-              border: Border(top: BorderSide(color: Color(0xffedf0f2)))),
+              color: const Color(0xffffedce),
+              border: Border(top: BorderSide(color: Color(0xffddb078)))),
           child: NavigationBar(
               height: 68,
               selectedIndex: _tab,
@@ -702,6 +691,12 @@ class _NativeHomeState extends State<NativeHome> {
                                             letterSpacing: -.6)),
                                     const SizedBox(height: 16)
                                   ],
+                                  if (_tab == 0 &&
+                                      query.isEmpty &&
+                                      _country.isEmpty) ...[
+                                    _hero(),
+                                    _guideShortcuts()
+                                  ],
                                   _searchField(),
                                   const SizedBox(height: 10),
                                   Wrap(spacing: 8, runSpacing: 4, children: [
@@ -726,12 +721,6 @@ class _NativeHomeState extends State<NativeHome> {
                                             'বিশ্বজুড়ে খোঁজো'))),
                                   ]),
                                   const SizedBox(height: 12),
-                                  if (_tab == 0 &&
-                                      query.isEmpty &&
-                                      _country.isEmpty) ...[
-                                    _hero(),
-                                    const SizedBox(height: 24)
-                                  ],
                                   if (!['bn', 'en'].contains(AppLanguage.code))
                                     Padding(
                                         padding:
@@ -741,7 +730,7 @@ class _NativeHomeState extends State<NativeHome> {
                                                 'শুধু interface-এর ভাষা বদলাবে। Guide-এর লেখা English-এ থাকতে পারে।'),
                                             style: const TextStyle(
                                                 fontSize: 12,
-                                                color: Color(0xff6c7885)))),
+                                                color: Color(0xff815a3b)))),
                                   SingleChildScrollView(
                                       scrollDirection: Axis.horizontal,
                                       child: Row(children: [
@@ -841,14 +830,11 @@ class _NativeHomeState extends State<NativeHome> {
                                   if (_directoryError != null)
                                     Text(_directoryError!),
                                   if (_tab == 3 || _tab == 4)
-                                    Padding(
-                                        padding: const EdgeInsets.symmetric(
-                                            vertical: 12),
-                                        child: Text(_tab == 3
-                                            ? t('Choose a city for rules, local customs and official sources.',
-                                                'শহর বেছে নিয়ম, স্থানীয় আচরণ ও সরকারি সূত্র দেখো।')
-                                            : t('Visa, work permission and settling into student life. Choose your destination.',
-                                                'Visa, কাজের অনুমতি ও শিক্ষার্থী জীবন—গন্তব্য বেছে শুরু করো।'))),
+                                    PracticalGuides(
+                                        topic: _tab == 3
+                                            ? GuideTopic.rules
+                                            : GuideTopic.students,
+                                        country: _country),
                                   if (_tab == 0 && filtered.isNotEmpty) ...[
                                     const SizedBox(height: 12),
                                     Row(children: [
@@ -879,7 +865,7 @@ class _NativeHomeState extends State<NativeHome> {
                                                 _photoCard(filtered[index]))),
                                     const SizedBox(height: 18),
                                     Card(
-                                        color: const Color(0xffeaf9f5),
+                                        color: const Color(0xffefd0a5),
                                         elevation: 0,
                                         child: ListTile(
                                             leading: const Icon(
@@ -947,12 +933,12 @@ class _NativeHomeState extends State<NativeHome> {
                                   child: Card(
                                       margin: EdgeInsets.zero,
                                       elevation: 0,
-                                      color: Colors.white,
+                                      color: const Color(0xffffedce),
                                       shape: RoundedRectangleBorder(
                                           borderRadius:
                                               BorderRadius.circular(20),
                                           side: const BorderSide(
-                                              color: Color(0xffedf0f2))),
+                                              color: Color(0xffddb078))),
                                       child: ListTile(
                                           contentPadding:
                                               const EdgeInsets.all(12),
@@ -975,7 +961,7 @@ class _NativeHomeState extends State<NativeHome> {
                                                   fontWeight: FontWeight.w700)),
                                           subtitle: Text('${city['country']} · ${city['directory'] == true ? city['admin'] : city['region']}'),
                                           onTap: () => _open(city),
-                                          trailing: IconButton(tooltip: t('Save guide', 'গাইড সেভ'), onPressed: () => _save(city), icon: Icon(_saved.contains(keyFor(city)) ? Icons.bookmark : Icons.bookmark_border, color: const Color(0xff24b9a5))))));
+                                          trailing: IconButton(tooltip: t('Save guide', 'গাইড সেভ'), onPressed: () => _save(city), icon: Icon(_saved.contains(keyFor(city)) ? Icons.bookmark : Icons.bookmark_border, color: const Color(0xffbf650c))))));
                             })),
                     SliverToBoxAdapter(
                         child: Padding(
@@ -985,7 +971,7 @@ class _NativeHomeState extends State<NativeHome> {
                                   t('Core city guides stay on your phone. Current rules, online photos and maps may need internet.',
                                       'মূল সিটি গাইড ফোনে থাকে। হালনাগাদ নিয়ম, online ছবি ও maps-এর জন্য internet লাগতে পারে।'),
                                   style: const TextStyle(
-                                      fontSize: 12, color: Color(0xff6c7885))),
+                                      fontSize: 12, color: Color(0xff815a3b))),
                               TextButton.icon(
                                   onPressed: () => _world('search'),
                                   icon: const Icon(Icons.public, size: 17),

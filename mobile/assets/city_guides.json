@@ -1,0 +1,348 @@
+{
+  "country": "Japan",
+  "saved": "2026-11-11",
+  "cities": {
+    "Osaka": {
+      "en": {
+        "city": {
+          "cityId": 1,
+          "cityName": "Osaka"
+        },
+        "rules": [
+          {
+            "ruleId": 1,
+            "category": "Garbage",
+            "title": "Garbage Separation",
+            "description": "Separate burnable, non-burnable and recyclable garbage according to local rules."
+          },
+          {
+            "ruleId": 2,
+            "category": "Manners",
+            "title": "Train Manners",
+            "description": "Keep your voice low on trains and avoid making phone calls inside the train."
+          },
+          {
+            "ruleId": 3,
+            "category": "Walking",
+            "title": "Keep Left",
+            "description": "In busy areas, follow local signs and keep to the appropriate side when walking."
+          }
+        ],
+        "transitGuides": [
+          {
+            "guideId": 2,
+            "transportType": "Subway",
+            "instructions": "Buy or use an IC card such as ICOCA and tap the card at the ticket gate."
+          },
+          {
+            "guideId": 1,
+            "transportType": "Train",
+            "instructions": "Use Osaka Metro and JR lines to travel around Osaka. Check the destination and platform before boarding."
+          }
+        ]
+      },
+      "bn": {
+        "city": {
+          "cityId": 1,
+          "cityName": "Osaka"
+        },
+        "rules": [
+          {
+            "ruleId": 8,
+            "category": "আচরণ",
+            "title": "ট্রেনের নিয়ম",
+            "description": "ট্রেনে আস্তে কথা বলুন এবং ট্রেনের ভিতরে ফোনে কথা বলা এড়িয়ে চলুন।"
+          },
+          {
+            "ruleId": 7,
+            "category": "আবর্জনা",
+            "title": "আবর্জনা আলাদা করা",
+            "description": "স্থানীয় নিয়ম অনুযায়ী পোড়ানো যায় এমন, পোড়ানো যায় না এমন এবং পুনর্ব্যবহারযোগ্য আবর্জনা আলাদা করুন।"
+          },
+          {
+            "ruleId": 9,
+            "category": "হাঁটা",
+            "title": "হাঁটার নিয়ম",
+            "description": "ভিড়ের জায়গায় অন্য মানুষের দিকে খেয়াল রেখে হাঁটুন।"
+          }
+        ],
+        "transitGuides": [
+          {
+            "guideId": 5,
+            "transportType": "ট্রেন",
+            "instructions": "Osaka Metro এবং JR ব্যবহার করে Osaka শহরের বিভিন্ন জায়গায় যেতে পারেন।"
+          },
+          {
+            "guideId": 6,
+            "transportType": "সাবওয়ে",
+            "instructions": "ICOCA-এর মতো IC কার্ড ব্যবহার করে সহজে ট্রেনে উঠতে পারেন।"
+          }
+        ]
+      }
+    },
+    "Tokyo": {
+      "en": {
+        "city": {
+          "cityId": 2,
+          "cityName": "Tokyo"
+        },
+        "rules": [
+          {
+            "ruleId": 13,
+            "category": "Garbage",
+            "title": "Public Garbage",
+            "description": "Public garbage bins are limited, so carry your garbage with you when necessary."
+          },
+          {
+            "ruleId": 12,
+            "category": "Manners",
+            "title": "Train Etiquette",
+            "description": "Stand in line and allow passengers to exit before entering the train."
+          }
+        ],
+        "transitGuides": [
+          {
+            "guideId": 9,
+            "transportType": "Subway",
+            "instructions": "Tokyo Metro and Toei Subway are useful for traveling around central Tokyo."
+          },
+          {
+            "guideId": 8,
+            "transportType": "Train",
+            "instructions": "Tokyo has many train lines. Check the station name and train direction carefully."
+          }
+        ]
+      },
+      "bn": {
+        "city": {
+          "cityId": 2,
+          "cityName": "Tokyo"
+        },
+        "rules": [
+          {
+            "ruleId": 16,
+            "category": "আচরণ",
+            "title": "ট্রেনের নিয়ম",
+            "description": "লাইনে দাঁড়ান এবং ট্রেন থেকে নামা যাত্রীদের আগে বের হতে দিন।"
+          },
+          {
+            "ruleId": 17,
+            "category": "আবর্জনা",
+            "title": "পাবলিক আবর্জনা",
+            "description": "পাবলিক জায়গায় আবর্জনার বাক্স কম থাকতে পারে। প্রয়োজনে আবর্জনা সঙ্গে রাখুন।"
+          }
+        ],
+        "transitGuides": [
+          {
+            "guideId": 12,
+            "transportType": "ট্রেন",
+            "instructions": "Tokyo-তে অনেক ট্রেন লাইন আছে। স্টেশনের নাম এবং গন্তব্য ভালোভাবে দেখুন।"
+          },
+          {
+            "guideId": 13,
+            "transportType": "সাবওয়ে",
+            "instructions": "Tokyo Metro এবং Toei Subway ব্যবহার করতে পারেন।"
+          }
+        ]
+      }
+    },
+    "Kyoto": {
+      "en": {
+        "city": {
+          "cityId": 3,
+          "cityName": "Kyoto"
+        },
+        "rules": [
+          {
+            "ruleId": 20,
+            "category": "Photography",
+            "title": "Photography",
+            "description": "Follow signs about photography, especially inside temples and private areas."
+          },
+          {
+            "ruleId": 19,
+            "category": "Temple",
+            "title": "Temple Manners",
+            "description": "Be quiet and respectful when visiting temples and shrines."
+          }
+        ],
+        "transitGuides": [
+          {
+            "guideId": 15,
+            "transportType": "Bus",
+            "instructions": "Kyoto buses are useful for reaching many tourist attractions. Check the route and destination."
+          },
+          {
+            "guideId": 16,
+            "transportType": "Train",
+            "instructions": "Use JR and private railway lines depending on your destination."
+          }
+        ]
+      },
+      "bn": {
+        "city": {
+          "cityId": 3,
+          "cityName": "Kyoto"
+        },
+        "rules": [
+          {
+            "ruleId": 24,
+            "category": "ছবি",
+            "title": "ছবি তোলার নিয়ম",
+            "description": "যেখানে ছবি তোলা নিষেধ সেখানে ছবি তুলবেন না।"
+          },
+          {
+            "ruleId": 23,
+            "category": "মন্দির",
+            "title": "মন্দিরের নিয়ম",
+            "description": "মন্দির ও উপাসনাস্থলে শান্ত থাকুন এবং অন্যদের সম্মান করুন।"
+          }
+        ],
+        "transitGuides": [
+          {
+            "guideId": 20,
+            "transportType": "ট্রেন",
+            "instructions": "গন্তব্য অনুযায়ী JR বা অন্যান্য রেললাইন ব্যবহার করুন।"
+          },
+          {
+            "guideId": 19,
+            "transportType": "বাস",
+            "instructions": "Kyoto-এর অনেক পর্যটন এলাকায় বাস ব্যবহার করা সুবিধাজনক।"
+          }
+        ]
+      }
+    },
+    "Nara": {
+      "en": {
+        "city": {
+          "cityId": 4,
+          "cityName": "Nara"
+        },
+        "rules": [
+          {
+            "ruleId": 26,
+            "category": "Deer",
+            "title": "Deer Manners",
+            "description": "Do not tease or chase the deer. Follow signs and instructions in the park."
+          },
+          {
+            "ruleId": 27,
+            "category": "Environment",
+            "title": "Keep the Area Clean",
+            "description": "Do not leave garbage in parks or tourist areas."
+          }
+        ],
+        "transitGuides": [
+          {
+            "guideId": 23,
+            "transportType": "Bus",
+            "instructions": "Use local buses to reach attractions that are far from the station."
+          },
+          {
+            "guideId": 22,
+            "transportType": "Train",
+            "instructions": "JR and Kintetsu trains are useful for traveling to Nara."
+          }
+        ]
+      },
+      "bn": {
+        "city": {
+          "cityId": 4,
+          "cityName": "Nara"
+        },
+        "rules": [
+          {
+            "ruleId": 31,
+            "category": "পরিবেশ",
+            "title": "পরিবেশ পরিষ্কার রাখা",
+            "description": "পার্ক বা পর্যটন এলাকায় আবর্জনা ফেলবেন না।"
+          },
+          {
+            "ruleId": 30,
+            "category": "হরিণ",
+            "title": "হরিণের সাথে আচরণ",
+            "description": "হরিণকে তাড়া করবেন না বা বিরক্ত করবেন না।"
+          }
+        ],
+        "transitGuides": [
+          {
+            "guideId": 26,
+            "transportType": "ট্রেন",
+            "instructions": "Nara যাওয়ার জন্য JR এবং Kintetsu ট্রেন ব্যবহার করা যায়।"
+          },
+          {
+            "guideId": 27,
+            "transportType": "বাস",
+            "instructions": "স্টেশন থেকে দূরের পর্যটন এলাকায় যাওয়ার জন্য বাস ব্যবহার করুন।"
+          }
+        ]
+      }
+    },
+    "Kobe": {
+      "en": {
+        "city": {
+          "cityId": 5,
+          "cityName": "Kobe"
+        },
+        "rules": [
+          {
+            "ruleId": 34,
+            "category": "Food",
+            "title": "Eating in Public",
+            "description": "Follow local rules about eating and drinking in public places."
+          },
+          {
+            "ruleId": 33,
+            "category": "Manners",
+            "title": "Public Manners",
+            "description": "Keep public areas clean and be considerate of other people."
+          }
+        ],
+        "transitGuides": [
+          {
+            "guideId": 30,
+            "transportType": "Subway",
+            "instructions": "Kobe Municipal Subway can be used for some areas of the city."
+          },
+          {
+            "guideId": 29,
+            "transportType": "Train",
+            "instructions": "JR, Hankyu and Hanshin trains are useful for traveling around Kobe."
+          }
+        ]
+      },
+      "bn": {
+        "city": {
+          "cityId": 5,
+          "cityName": "Kobe"
+        },
+        "rules": [
+          {
+            "ruleId": 37,
+            "category": "আচরণ",
+            "title": "পাবলিক আচরণ",
+            "description": "পাবলিক জায়গা পরিষ্কার রাখুন এবং অন্যদের প্রতি সম্মান দেখান।"
+          },
+          {
+            "ruleId": 38,
+            "category": "খাবার",
+            "title": "পাবলিক জায়গায় খাবার",
+            "description": "পাবলিক জায়গায় খাবার ও পানীয়ের স্থানীয় নিয়ম মেনে চলুন।"
+          }
+        ],
+        "transitGuides": [
+          {
+            "guideId": 33,
+            "transportType": "ট্রেন",
+            "instructions": "Kobe-তে JR, Hankyu এবং Hanshin ট্রেন ব্যবহার করা যায়।"
+          },
+          {
+            "guideId": 34,
+            "transportType": "সাবওয়ে",
+            "instructions": "Kobe-এর কিছু এলাকায় Municipal Subway ব্যবহার করা যায়।"
+          }
+        ]
+      }
+    }
+  }
+}

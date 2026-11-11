@@ -42,7 +42,7 @@ class _NativeDiscoveryState extends State<NativeDiscovery> {
         'exsentences':'3', 'explaintext':'1',
       });
       final call = await client.getUrl(uri).timeout(const Duration(seconds: 15));
-      call.headers.set(HttpHeaders.userAgentHeader, 'BorderlessLocal/0.9 (travel guide; mahbubhasanoly@gmail.com)');
+      call.headers.set(HttpHeaders.userAgentHeader, 'BorderlessLocal/0.9 (travel guide)');
       final response = await call.close().timeout(const Duration(seconds: 15));
       if (response.statusCode != 200) throw const HttpException('Discovery unavailable');
       final json = jsonDecode(await response.transform(utf8.decoder).join().timeout(const Duration(seconds: 15))) as Map;

@@ -212,3 +212,11 @@ button:focus-visible,a:focus-visible{outline:3px solid #a66a28;outline-offset:4p
 .android-download-button,.picker button{border-radius:12px}
 .recommendation-image{border-radius:16px;height:220px;object-fit:cover}
 .topbar{border-bottom-color:#e8eef1}
+
+/* Warm travel photography collection, aligned with Android 0.9.4. */
+:root{--paper:#e8be89;--ink:#4d2b17;--green:#a8490c;--green-dark:#73330d;--lime:#ffd084;--line:#ddb078;--muted:#785437}
+.hero-art{background:linear-gradient(0deg,#47230f99,#752e0d11),url('travel/canyon.jpg') center/cover;animation:travel-scenes 27s infinite;border-radius:24px}
+.hero-art:before,.hero-art:after{display:none}.art-label{color:#fff0d4}
+@keyframes travel-scenes{0%,30%,100%{background-image:linear-gradient(0deg,#47230f99,#752e0d11),url('travel/canyon.jpg')}34%,63%{background-image:linear-gradient(0deg,#47230f99,#752e0d11),url('travel/cappadocia.jpg')}67%,96%{background-image:linear-gradient(0deg,#47230f99,#752e0d11),url('travel/petra.jpg')}}
+.search-panel,.info-card{background:#fff0da;border-color:#ddb078}.android-download{background:#efd0a5;border-color:#ddb078}.topbar{border-bottom-color:#c18a51}
+@media(prefers-reduced-motion:reduce){.hero-art{animation:none}}

@@ -52,7 +52,7 @@ class _PlaceDetailsState extends State<PlaceDetails> {
               'en.wikipedia.org', '/api/rest_v1/page/summary/${widget.name}'))
           .timeout(const Duration(seconds: 12));
       call.headers.set(HttpHeaders.userAgentHeader,
-          'BorderlessLocal/0.9 (travel guide; mahbubhasanoly@gmail.com)');
+          'BorderlessLocal/0.9 (travel guide)');
       final response = await call.close().timeout(const Duration(seconds: 12));
       if (response.statusCode != 200) throw const HttpException('No summary');
       final data = jsonDecode(await response
@@ -130,12 +130,12 @@ class _PlaceDetailsState extends State<PlaceDetails> {
                       const SizedBox(height: 10),
                       Row(children: [
                         const Icon(Icons.location_on_outlined,
-                            size: 17, color: Color(0xff149582)),
+                            size: 17, color: Color(0xffa8490c)),
                         const SizedBox(width: 6),
                         Expanded(
                             child: Text('${widget.city} · ${widget.country}',
                                 style:
-                                    const TextStyle(color: Color(0xff6c7885))))
+                                    const TextStyle(color: Color(0xff815a3b))))
                       ]),
                       const SizedBox(height: 24),
                       Text(t('Details', 'বিস্তারিত'),
@@ -148,7 +148,7 @@ class _PlaceDetailsState extends State<PlaceDetails> {
                             style: const TextStyle(
                                 height: 1.75,
                                 fontSize: 15,
-                                color: Color(0xff53606e))),
+                                color: Color(0xff654831))),
                       if (_error != null) Text(_error!),
                       if (!_loading && _summary == null)
                         TextButton.icon(
@@ -159,13 +159,13 @@ class _PlaceDetailsState extends State<PlaceDetails> {
                       Container(
                           padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
-                              color: const Color(0xffeaf9f5),
+                              color: const Color(0xfff9e1bc),
                               borderRadius: BorderRadius.circular(18)),
                           child: Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 const Icon(Icons.info_outline,
-                                    size: 19, color: Color(0xff149582)),
+                                    size: 19, color: Color(0xffa8490c)),
                                 const SizedBox(width: 10),
                                 Expanded(
                                     child: Text(

@@ -49,7 +49,7 @@ class _CityPhotoState extends State<CityPhoto> {
           .timeout(const Duration(seconds: 8));
       request.headers.set(
         HttpHeaders.userAgentHeader,
-        'BorderlessLocal/0.5 (travel guide; mahbubhasanoly@gmail.com)',
+        'BorderlessLocal/0.5 (travel guide)',
       );
       final response = await request.close().timeout(
         const Duration(seconds: 8),
@@ -81,7 +81,7 @@ class _CityPhotoState extends State<CityPhoto> {
             .timeout(const Duration(seconds: 8));
         search.headers.set(
           HttpHeaders.userAgentHeader,
-          'BorderlessLocal/0.5.1 (travel guide; mahbubhasanoly@gmail.com)',
+          'BorderlessLocal/0.5.1 (travel guide)',
         );
         final result = await search.close().timeout(const Duration(seconds: 8));
         final searchBody = await result

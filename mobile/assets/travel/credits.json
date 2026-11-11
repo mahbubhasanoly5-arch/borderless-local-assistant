@@ -1,0 +1,29 @@
+[
+  {
+    "place": "Grand Canyon",
+    "country": "United States",
+    "asset": "assets/travel/canyon.jpg",
+    "author": "Lennart Sikkema",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Canyon_River_Tree_(165872763).jpeg"
+  },
+  {
+    "place": "Cappadocia",
+    "country": "Türkiye",
+    "asset": "assets/travel/cappadocia.jpg",
+    "author": "Arian Zwegers from Brussels, Belgium",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Cappadocia_balloon_trip,_Ortahisar_Castle_(11893715185).jpg"
+  },
+  {
+    "place": "Petra",
+    "country": "Jordan",
+    "asset": "assets/travel/petra.jpg",
+    "author": "Azurfrog",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source": "https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG"
+  }
+]

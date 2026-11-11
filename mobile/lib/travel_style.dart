@@ -14,20 +14,20 @@ class TravelGlass extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(26),
-    child: BackdropFilter(
-      filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-      child: Container(
-        padding: padding,
-        decoration: BoxDecoration(
-          color: const Color(0xb31a403e),
-          borderRadius: BorderRadius.circular(26),
-          border: Border.all(color: const Color(0x55ffffff)),
+        borderRadius: BorderRadius.circular(26),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
+          child: Container(
+            padding: padding,
+            decoration: BoxDecoration(
+              color: const Color(0xb31a403e),
+              borderRadius: BorderRadius.circular(26),
+              border: Border.all(color: const Color(0x55ffffff)),
+            ),
+            child: child,
+          ),
         ),
-        child: child,
-      ),
-    ),
-  );
+      );
 }
 
 /// Original decorative landscape; never presented as a destination photograph.
@@ -49,7 +49,7 @@ class _LandscapePainter extends CustomPainter {
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xff80b9c3), Color(0xff294e53), Color(0xff173c35)],
+          colors: [Color(0xffffc46e), Color(0xffc78343), Color(0xff693d21)],
         ).createShader(bounds),
     );
     canvas.drawCircle(
@@ -58,9 +58,9 @@ class _LandscapePainter extends CustomPainter {
       Paint()..color = const Color(0x99f5e9bd),
     );
     for (final layer in [
-      (.43, .12, const Color(0xff53848a)),
-      (.62, .24, const Color(0xff315f65)),
-      (.82, .35, const Color(0xff183e3e)),
+      (.43, .12, const Color(0xffb27548)),
+      (.62, .24, const Color(0xff8d502d)),
+      (.82, .35, const Color(0xff5e341f)),
     ]) {
       final ridge = Path()
         ..moveTo(0, size.height * layer.$1)

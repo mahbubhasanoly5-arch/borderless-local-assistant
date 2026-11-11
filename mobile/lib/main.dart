@@ -1,3 +1,4 @@
+import 'practical_guides.dart';
 import 'app_language.dart';
 
 import 'dart:convert';
@@ -24,18 +25,24 @@ class BorderlessApp extends StatelessWidget {
         theme: ThemeData(
           useMaterial3: true,
           colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xff24b9a5),
-            surface: const Color(0xffffffff),
-          ).copyWith(primary: const Color(0xff149582), onPrimary: Colors.white),
-          scaffoldBackgroundColor: const Color(0xfff8fafb),
+            seedColor: const Color(0xffdb810c),
+            surface: const Color(0xffffefdc),
+          ).copyWith(primary: const Color(0xffa8490c), onPrimary: Colors.white),
+          scaffoldBackgroundColor: const Color(0xffd7a56d),
           appBarTheme: const AppBarTheme(
-            backgroundColor: Color(0xfff8fafb),
-            foregroundColor: Color(0xff163f3b),
+            backgroundColor: Color(0xffd7a56d),
+            foregroundColor: Color(0xff593018),
             surfaceTintColor: Colors.transparent,
           ),
           navigationBarTheme: const NavigationBarThemeData(
-            backgroundColor: Color(0xffffffff),
-            indicatorColor: Color(0xffbfeee5),
+            backgroundColor: Color(0xffb8732c),
+            indicatorColor: Color(0xffffd084),
+            labelTextStyle: WidgetStatePropertyAll(TextStyle(
+                color: Color(0xffffefdc),
+                fontSize: 11,
+                fontWeight: FontWeight.w600)),
+            iconTheme:
+                WidgetStatePropertyAll(IconThemeData(color: Color(0xffffe5bc))),
           ),
           filledButtonTheme: FilledButtonThemeData(
             style: FilledButton.styleFrom(
@@ -291,30 +298,12 @@ class _CityGuideState extends State<CityGuide> {
   bool _loading = false;
   String? _message;
   int _request = 0;
-  Map<String, dynamic> _public = {};
-  Future<void> _loadPublicRules() async {
-    try {
-      final data = jsonDecode(
-        await rootBundle.loadString('assets/public_rules.json'),
-      ) as Map<String, dynamic>;
-      if (mounted)
-        setState(
-          () => _public = Map<String, dynamic>.from(
-            data[widget.city['country']] as Map? ?? {},
-          ),
-        );
-    } catch (_) {
-      /* General checklists remain available offline. */
-    }
-  }
-
   String t(String en, String bn) =>
       AppLanguage.text(en, bn, useBangla: widget.bangla);
   @override
   void initState() {
     super.initState();
     _loadRules();
-    _loadPublicRules();
   }
 
   Future<dynamic> _get(HttpClient client, Uri uri) async {
@@ -331,11 +320,29 @@ class _CityGuideState extends State<CityGuide> {
     );
   }
 
+  Future<void> _loadOfflineRules() async {
+    try {
+      final data =
+          jsonDecode(await rootBundle.loadString('assets/city_guides.json'))
+              as Map;
+      if (widget.city['country'] != data['country']) return;
+      final city = (data['cities'] as Map)[widget.city['name']] as Map?;
+      final guide = city?[widget.bangla ? 'bn' : 'en'] as Map?;
+      if (guide == null || !mounted) return;
+      setState(() {
+        _rules = guide['rules'] as List? ?? [];
+        _transit = guide['transitGuides'] as List? ?? [];
+      });
+    } catch (_) {/* The preparation guide remains available. */}
+  }
+
   Future<void> _loadRules() async {
+    await _loadOfflineRules();
+    if (!mounted) return;
     if (_api.isEmpty) {
       _message = t(
-        'Local rules are not connected yet. Set your server address in the home screen settings.',
-        'স্থানীয় নিয়মের সেবা এখনো সংযুক্ত হয়নি। Home screen-এর settings-এ server-এর ঠিকানা দাও।',
+        'Offline guides are ready. Add a rules server in Settings for online updates.',
+        'Offline গাইড দেখতে পারবে। Online update-এর জন্য Settings-এ rules server যোগ করো।',
       );
       return;
     }
@@ -356,8 +363,13 @@ class _CityGuideState extends State<CityGuide> {
                 widget.city['name'].toString().toLowerCase(),
           )
           .toList();
-      if (matches.length != 1)
-        throw const HttpException('No unique city guide');
+      if (matches.length != 1) {
+        if (mounted && requestId == _request)
+          setState(() => _message = t(
+              'Use the preparation guide above. Extra online city notes are not available here yet.',
+              'উপরের প্রস্তুতির গাইড দেখো। এই শহরের বাড়তি online notes এখনো নেই।'));
+        return;
+      }
       final overview = await _get(
         client,
         base.resolve(
@@ -378,8 +390,8 @@ class _CityGuideState extends State<CityGuide> {
       if (mounted && requestId == _request)
         setState(
           () => _message = t(
-            'Local rules unavailable. Check your connection or try again later.',
-            'স্থানীয় নিয়ম এখন পাওয়া যাচ্ছে না। সংযোগ দেখে আবার চেষ্টা করো।',
+            'Online updates are unavailable. Your offline guide remains below.',
+            'Online update পাওয়া যাচ্ছে না। Offline গাইড নিচে দেখতে পারবে।',
           ),
         );
     } finally {
@@ -429,41 +441,6 @@ class _CityGuideState extends State<CityGuide> {
     }
   }
 
-  Widget _sourceCards(String kind) => Column(
-        children: [
-          for (final entry in (_public[kind] as List? ?? []))
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '${widget.city['country']} · ${t('Official source', 'সরকারি সূত্র')}',
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      entry[widget.bangla ? 'bn' : 'en'] as String,
-                      style: const TextStyle(height: 1.6),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '${t('Source checked', 'সূত্র দেখা হয়েছে')}: ${entry['checked']}',
-                      style: const TextStyle(fontSize: 12),
-                    ),
-                    TextButton.icon(
-                      onPressed: () => _openLink(entry['url'] as String),
-                      icon: const Icon(Icons.open_in_new, size: 16),
-                      label:
-                          Text(t('Read official guidance', 'সরকারি তথ্য পড়ো')),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-        ],
-      );
   Widget _page(List<Widget> children) => ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 30),
         children: children,
@@ -542,6 +519,16 @@ class _CityGuideState extends State<CityGuide> {
                           ),
                         ),
                       ),
+                      const SizedBox(height: 16),
+                      FilledButton.tonalIcon(
+                          onPressed: () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                  builder: (_) => PracticalGuidePage(
+                                      topic: GuideTopic.local,
+                                      country: widget.city['country'] as String,
+                                      city: widget.city['name'] as String))),
+                          icon: const Icon(Icons.explore_outlined),
+                          label: Text(t('Local guide', 'স্থানীয় গাইড'))),
                       const SizedBox(height: 16),
                       Text(
                         t('Places to explore', 'দর্শনীয় স্থান'),
@@ -731,48 +718,18 @@ class _CityGuideState extends State<CityGuide> {
                       ),
                     ]),
                     _page([
-                      section(
-                        t('Local rules & etiquette',
-                            'স্থানীয় নিয়ম ও শিষ্টাচার'),
-                        Icons.fact_check_outlined,
-                        [
-                          t(
-                            'General checklist, not a complete statement of local law.',
-                            'এটি সাধারণ checklist; স্থানীয় সম্পূর্ণ আইন নয়।',
-                          ),
-                          t(
-                            'Check visa, customs and medicine permissions with destination authorities.',
-                            'Visa, customs ও medicine-এর অনুমতি destination authority-তে যাচাই করো।',
-                          ),
-                          t(
-                            'Check posted rules for smoking, photography, religious sites, dress and public transport.',
-                            'Smoking, photography, ধর্মীয় স্থান, পোশাক ও public transport-এর posted rules দেখো।',
-                          ),
-                        ],
-                      ),
-                      _sourceCards('rules'),
-                      TextButton.icon(
-                        onPressed: () => _openLink(
-                            'https://www.gov.uk/foreign-travel-advice'),
-                        icon: const Icon(Icons.open_in_new),
-                        label: Text(
-                          t('Government travel advice', 'সরকারি travel advice'),
-                        ),
-                      ),
-                      Text(
-                        t(
-                          'FCDO entry advice may be for UK passports. Check your own nationality and local authorities.',
-                          'FCDO entry advice UK passport-ভিত্তিক হতে পারে। নিজের nationality অনুযায়ী তথ্য ও স্থানীয় কর্তৃপক্ষ যাচাই করো।',
-                        ),
-                      ),
                       if (_rules.isNotEmpty)
                         section(
-                          t('Saved database rules', 'Database-এর saved rules'),
+                          t('Local city notes', 'শহরের স্থানীয় নিয়ম'),
                           Icons.storage_outlined,
                           _rules
                               .map((r) => '${r['title']}\n${r['description']}')
                               .toList(),
                         ),
+                      PracticalGuides(
+                          topic: GuideTopic.rules,
+                          country: widget.city['country'] as String,
+                          city: widget.city['name'] as String),
                       if (_loading)
                         const Padding(
                           padding: EdgeInsets.all(16),
@@ -791,25 +748,10 @@ class _CityGuideState extends State<CityGuide> {
                         ),
                     ]),
                     _page([
-                      section(
-                        t('Before studying abroad', 'বিদেশে পড়তে যাওয়ার আগে'),
-                        Icons.school_outlined,
-                        [
-                          t(
-                            'Check your own visa conditions, work permission and permitted hours before accepting work.',
-                            'কাজ নেওয়ার আগে নিজের visa conditions, work permission ও hours যাচাই করো।',
-                          ),
-                          t(
-                            'Ask your university about enrolment, housing and health cover.',
-                            'ভর্তি, বাসস্থান ও স্বাস্থ্যবিমা বিষয়ে university-তে যোগাযোগ করো।',
-                          ),
-                          t(
-                            'Check residence registration, renewal deadlines and university support contacts.',
-                            'Residence registration, renewal deadline ও university support contact যাচাই করো।',
-                          ),
-                        ],
-                      ),
-                      _sourceCards('students'),
+                      PracticalGuides(
+                          topic: GuideTopic.students,
+                          country: widget.city['country'] as String,
+                          city: widget.city['name'] as String),
                     ]),
                   ],
                 ),
