@@ -1,0 +1,1158 @@
+{
+  "version": 1,
+  "updated": "2026-11-26",
+  "items": [
+    {
+      "id": "rules-001",
+      "topic": "rules",
+      "category": "Documents",
+      "country": "",
+      "title": {
+        "en": "Passport and visa copies",
+        "bn": "Passport ও visa-এর copy"
+      },
+      "body": {
+        "en": "Keep a secure offline copy of your passport, visa, bookings and insurance. Store originals separately from copies. Check what identification you must carry locally.",
+        "bn": "Passport, visa, booking ও insurance-এর নিরাপদ offline copy রাখো। মূল কাগজ আলাদা রাখো। স্থানীয়ভাবে কোন পরিচয়পত্র সঙ্গে রাখতে হয় দেখো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "rules-002",
+      "topic": "rules",
+      "category": "Documents",
+      "country": "",
+      "title": {
+        "en": "Entry and transit conditions",
+        "bn": "Entry ও transit-এর শর্ত"
+      },
+      "body": {
+        "en": "Check entry and transit rules for your passport, not another traveller’s nationality. Confirm visa validity, permitted stay and any onward-ticket conditions before booking.",
+        "bn": "অন্যের nationality নয়, নিজের passport অনুযায়ী entry ও transit-এর শর্ত দেখো। Booking-এর আগে visa validity, থাকার সীমা ও onward ticket-এর শর্ত যাচাই করো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "rules-003",
+      "topic": "rules",
+      "category": "Customs",
+      "country": "",
+      "title": {
+        "en": "Medicines in your bag",
+        "bn": "ব্যাগে থাকা ওষুধ"
+      },
+      "body": {
+        "en": "Check the destination customs and medicines authority for each ingredient, quantity and required document. Keep original packaging and prescriptions where required.",
+        "bn": "প্রতিটি ingredient, পরিমাণ ও প্রয়োজনীয় কাগজ destination customs ও medicine authority-তে যাচাই করো। প্রয়োজন হলে মূল packaging ও prescription রাখো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "rules-004",
+      "topic": "rules",
+      "category": "Customs",
+      "country": "",
+      "title": {
+        "en": "Food, plants and animal products",
+        "bn": "খাবার, গাছ ও প্রাণিজ পণ্য"
+      },
+      "body": {
+        "en": "Check import and declaration requirements before packing food, seeds, plants or animal products. Ask customs when unsure; rules differ between destinations.",
+        "bn": "খাবার, বীজ, গাছ বা প্রাণিজ পণ্য নেওয়ার আগে import ও declaration-এর শর্ত দেখো। সন্দেহ হলে customs-কে জিজ্ঞেস করো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "rules-005",
+      "topic": "rules",
+      "category": "Public conduct",
+      "country": "",
+      "title": {
+        "en": "Smoking and vaping zones",
+        "bn": "Smoking ও vaping-এর নিয়ম"
+      },
+      "body": {
+        "en": "Read local tobacco and vaping restrictions, including possession and import rules. A smoking area in one city does not mean the same rule applies elsewhere.",
+        "bn": "Tobacco ও vape-এর possession, import ও ব্যবহারবিধি পড়ো। এক শহরের smoking area দেখে অন্য জায়গায় একই নিয়ম ধরে নিও না।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "rules-006",
+      "topic": "rules",
+      "category": "Public conduct",
+      "country": "",
+      "title": {
+        "en": "Alcohol and public behaviour",
+        "bn": "Alcohol ও public behaviour"
+      },
+      "body": {
+        "en": "Check minimum age, purchase hours, licensed areas and public-consumption restrictions. Follow venue rules and avoid confrontations.",
+        "bn": "বয়স, কেনার সময়, licensed area ও public consumption-এর বিধি যাচাই করো। Venue-এর নিয়ম মানো এবং ঝগড়া এড়িয়ে চলো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "rules-007",
+      "topic": "rules",
+      "category": "Culture",
+      "country": "",
+      "title": {
+        "en": "Religious sites and clothing",
+        "bn": "ধর্মীয় স্থান ও পোশাক"
+      },
+      "body": {
+        "en": "Read dress, shoe, quiet-zone and photography signs before entering a religious site. Ask staff when unsure; respect worshippers and restricted spaces.",
+        "bn": "ধর্মীয় স্থানে ঢোকার আগে পোশাক, জুতা, নীরবতা ও photography-এর sign পড়ো। সন্দেহ হলে কর্মীদের জিজ্ঞেস করো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "rules-008",
+      "topic": "rules",
+      "category": "Culture",
+      "country": "",
+      "title": {
+        "en": "Photography and consent",
+        "bn": "ছবি তোলা ও অনুমতি"
+      },
+      "body": {
+        "en": "Ask before photographing people. Check restrictions near government facilities, airports, museums and private property. Do not enter closed areas for a photograph.",
+        "bn": "মানুষের ছবি তোলার আগে অনুমতি নাও। সরকারি স্থাপনা, airport, museum ও private property-এর বিধি দেখো। ছবির জন্য বন্ধ এলাকায় ঢুকো না।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "rules-009",
+      "topic": "rules",
+      "category": "Transport",
+      "country": "",
+      "title": {
+        "en": "Tickets and validation",
+        "bn": "Ticket ও validation"
+      },
+      "body": {
+        "en": "Check whether a ticket needs activation or validation, which zones it covers and whether reservations are separate. Keep it until the journey is complete.",
+        "bn": "Ticket activate বা validate করতে হয় কি না, zone এবং আলাদা reservation লাগে কি না দেখো। যাত্রা শেষ পর্যন্ত ticket রাখো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "rules-010",
+      "topic": "rules",
+      "category": "Transport",
+      "country": "",
+      "title": {
+        "en": "Driving and bicycle rules",
+        "bn": "Driving ও bicycle-এর নিয়ম"
+      },
+      "body": {
+        "en": "Before renting, check licence acceptance, insurance, helmet requirements and local road rules. A rental shop handing over keys does not prove you are legally permitted to drive.",
+        "bn": "ভাড়া নেওয়ার আগে licence, insurance, helmet ও road rules যাচাই করো। দোকান চাবি দিলেই আইনগতভাবে চালানোর অনুমতি আছে ধরে নিও না।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "rules-011",
+      "topic": "rules",
+      "category": "Public conduct",
+      "country": "",
+      "title": {
+        "en": "Waste, recycling and noise",
+        "bn": "বর্জ্য, recycling ও শব্দ"
+      },
+      "body": {
+        "en": "Use the accommodation or municipality instructions for waste collection and quiet hours. Sorting categories and collection days can differ by neighbourhood.",
+        "bn": "বাসস্থান বা municipality-এর waste ও quiet hours-এর নির্দেশনা মানো। এলাকা অনুযায়ী বর্জ্যের ধরন ও collection day আলাদা হতে পারে।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "rules-012",
+      "topic": "rules",
+      "category": "Safety",
+      "country": "",
+      "title": {
+        "en": "Drones and protected places",
+        "bn": "Drone ও সংরক্ষিত এলাকা"
+      },
+      "body": {
+        "en": "Check registration, flight permission, no-fly zones and protected-area rules before taking equipment. Do not assume recreational use is exempt.",
+        "bn": "যন্ত্র নেওয়ার আগে registration, flight permission, no-fly zone ও protected area-এর নিয়ম দেখো। শখের ব্যবহার বলে ছাড় আছে ধরে নিও না।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "local-013",
+      "topic": "local",
+      "category": "Arrival",
+      "country": "",
+      "title": {
+        "en": "Your first hour after arrival",
+        "bn": "পৌঁছানোর পর প্রথম ঘণ্টা"
+      },
+      "body": {
+        "en": "Save your stay address in the local language. Identify the official airport or station information desk, transfer route and a backup route before leaving.",
+        "bn": "স্থানীয় ভাষায় থাকার ঠিকানা রাখো। বের হওয়ার আগে official information desk, transfer route ও বিকল্প পথ চিনে নাও।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "local-014",
+      "topic": "local",
+      "category": "Transport",
+      "country": "",
+      "title": {
+        "en": "Last train and return journey",
+        "bn": "শেষ train ও ফেরার পথ"
+      },
+      "body": {
+        "en": "Check the last departure, transfer time and station exit for your return trip. Keep a backup budget if the final service is missed.",
+        "bn": "ফেরার শেষ departure, transfer time ও station exit দেখো। শেষ service মিস হলে বিকল্প যাত্রার খরচ রাখো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "local-015",
+      "topic": "local",
+      "category": "Transport",
+      "country": "",
+      "title": {
+        "en": "Choose a useful transport pass",
+        "bn": "সঠিক transport pass"
+      },
+      "body": {
+        "en": "Compare your actual itinerary with the pass coverage, validity and exclusions. A pass is not always cheaper than individual tickets.",
+        "bn": "নিজের itinerary অনুযায়ী pass coverage, মেয়াদ ও exclusions তুলনা করো। Pass সব সময় আলাদা ticket-এর চেয়ে সস্তা নয়।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "local-016",
+      "topic": "local",
+      "category": "Transport",
+      "country": "",
+      "title": {
+        "en": "Accessible routes",
+        "bn": "সহজে ব্যবহারযোগ্য route"
+      },
+      "body": {
+        "en": "Check lifts, step-free entrances and assistance booking with the transport operator. Map routes may not reflect temporary lift closures.",
+        "bn": "Operator-এর কাছে lift, step-free entrance ও assistance booking দেখো। Maps-এ সাময়িক lift closure নাও থাকতে পারে।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "local-017",
+      "topic": "local",
+      "category": "Money",
+      "country": "",
+      "title": {
+        "en": "Cash, cards and ATM planning",
+        "bn": "Cash, card ও ATM"
+      },
+      "body": {
+        "en": "Check payment acceptance and fees before buying. Keep a small backup payment method separately and protect your PIN at ATMs.",
+        "bn": "কেনার আগে payment গ্রহণ ও fee দেখো। আলাদা জায়গায় বিকল্প payment রাখো এবং ATM-এ PIN ঢেকে দাও।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "local-018",
+      "topic": "local",
+      "category": "Connectivity",
+      "country": "",
+      "title": {
+        "en": "SIM, eSIM and offline maps",
+        "bn": "SIM, eSIM ও offline Maps"
+      },
+      "body": {
+        "en": "Check device compatibility, data allowance and activation steps. Save your accommodation and key journeys offline before relying on mobile data.",
+        "bn": "Device compatibility, data ও activation ধাপ দেখো। Mobile data-এর ওপর নির্ভর করার আগে ঠিকানা ও গুরুত্বপূর্ণ route offline রাখো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "local-019",
+      "topic": "local",
+      "category": "Food",
+      "country": "",
+      "title": {
+        "en": "Food preferences and allergies",
+        "bn": "খাবারের পছন্দ ও allergy"
+      },
+      "body": {
+        "en": "Prepare a clear written request in the local language. Ask staff about ingredients and preparation; a photo or menu translation is not a guarantee.",
+        "bn": "স্থানীয় ভাষায় প্রয়োজন লিখে রাখো। Ingredient ও preparation কর্মীদের জিজ্ঞেস করো; ছবি বা menu translation নিশ্চয়তা নয়।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "local-020",
+      "topic": "local",
+      "category": "Culture",
+      "country": "",
+      "title": {
+        "en": "Queues and shared spaces",
+        "bn": "লাইন ও shared space"
+      },
+      "body": {
+        "en": "Observe posted instructions, let passengers exit first and keep walkways clear. Ask local staff instead of guessing a custom from someone’s nationality.",
+        "bn": "Sign মানো, আগে যাত্রীদের নামতে দাও এবং চলার পথ খালি রাখো। Nationality দেখে ধারণা না করে কর্মীদের জিজ্ঞেস করো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "local-021",
+      "topic": "local",
+      "category": "Safety",
+      "country": "",
+      "title": {
+        "en": "Licensed transport and rental checks",
+        "bn": "Transport ও rental যাচাই"
+      },
+      "body": {
+        "en": "Use official taxi ranks or reputable booking channels. Confirm the total price, deposit and damage terms before agreeing, and photograph existing rental damage.",
+        "bn": "Official taxi rank বা নির্ভরযোগ্য booking ব্যবহার করো। রাজি হওয়ার আগে মোট দাম, deposit ও damage terms দেখো; আগের damage-এর ছবি রাখো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "local-022",
+      "topic": "local",
+      "category": "Safety",
+      "country": "",
+      "title": {
+        "en": "Weather and outdoor plans",
+        "bn": "Weather ও outdoor plan"
+      },
+      "body": {
+        "en": "Check official weather, closure and trail notices before leaving. Tell a trusted person your route and return time; carry suitable supplies.",
+        "bn": "বের হওয়ার আগে official weather, closure ও trail notice দেখো। পরিচিতজনকে route ও ফেরার সময় জানাও; প্রয়োজনীয় জিনিস রাখো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "local-023",
+      "topic": "local",
+      "category": "Safety",
+      "country": "",
+      "title": {
+        "en": "Emergency contacts before you need them",
+        "bn": "জরুরি যোগাযোগ আগে রাখো"
+      },
+      "body": {
+        "en": "Save the verified local emergency numbers, your accommodation, insurer and your own embassy contact. Emergency numbers vary; confirm them for this destination.",
+        "bn": "যাচাই করা local emergency number, থাকার জায়গা, insurer ও নিজের embassy-এর যোগাযোগ রাখো। Destination অনুযায়ী number যাচাই করো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "local-024",
+      "topic": "local",
+      "category": "Daily life",
+      "country": "",
+      "title": {
+        "en": "A simple daily plan",
+        "bn": "সহজ দৈনিক পরিকল্পনা"
+      },
+      "body": {
+        "en": "Group nearby stops, check opening days and reserve time to return safely. Keep one alternative for rain or a closed attraction.",
+        "bn": "কাছাকাছি জায়গা একসঙ্গে রাখো, খোলার দিন দেখো এবং ফেরার সময় রাখো। বৃষ্টি বা বন্ধ attraction-এর জন্য বিকল্প রাখো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "students-025",
+      "topic": "students",
+      "category": "Documents",
+      "country": "",
+      "title": {
+        "en": "Understand your own visa conditions",
+        "bn": "নিজের visa conditions বোঝো"
+      },
+      "body": {
+        "en": "Read your grant or permit conditions and renewal dates. Ask your university and immigration authority before changing work, study or residence plans.",
+        "bn": "Grant বা permit-এর শর্ত ও renewal date পড়ো। Work, study বা residence plan বদলানোর আগে university ও immigration authority-তে জিজ্ঞেস করো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "students-026",
+      "topic": "students",
+      "category": "Work",
+      "country": "",
+      "title": {
+        "en": "Permission before the first shift",
+        "bn": "প্রথম shift-এর আগে অনুমতি"
+      },
+      "body": {
+        "en": "Confirm that your status allows the proposed job, hours and workplace. Do not use another student’s permission as proof of your eligibility.",
+        "bn": "নিজের status-এ এই job, hours ও workplace অনুমোদিত কি না দেখো। অন্য student-এর অনুমতি নিজের প্রমাণ নয়।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "students-027",
+      "topic": "students",
+      "category": "Work",
+      "country": "",
+      "title": {
+        "en": "Keep a combined work-hours record",
+        "bn": "সব কাজের সময় একসঙ্গে রাখো"
+      },
+      "body": {
+        "en": "Record every job and shift together and compare the total with your own permitted limit. Ask about how the destination counts a week, breaks and paid placements.",
+        "bn": "সব job ও shift একসঙ্গে লিখে নিজের অনুমোদিত সীমার সঙ্গে মিলাও। Week, break ও paid placement কীভাবে গণনা হয় জিজ্ঞেস করো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "students-028",
+      "topic": "students",
+      "category": "Work",
+      "country": "",
+      "title": {
+        "en": "Payslips and written job terms",
+        "bn": "Payslip ও লিখিত চাকরির শর্ত"
+      },
+      "body": {
+        "en": "Ask for written pay and shift terms, retain payslips and check deductions. Use the official labour authority or campus support if something is unclear.",
+        "bn": "Pay ও shift-এর লিখিত শর্ত নাও, payslip রাখো ও deduction দেখো। অস্পষ্ট হলে official labour authority বা campus support নাও।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "students-029",
+      "topic": "students",
+      "category": "Housing",
+      "country": "",
+      "title": {
+        "en": "Before paying a housing deposit",
+        "bn": "বাসার deposit দেওয়ার আগে"
+      },
+      "body": {
+        "en": "Verify the property, landlord or agent and written contract. Check refund terms, utilities, guarantor requirements and how repairs are reported.",
+        "bn": "Property, landlord বা agent ও লিখিত contract যাচাই করো। Refund, utilities, guarantor ও repair-এর নিয়ম দেখো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "students-030",
+      "topic": "students",
+      "category": "Housing",
+      "country": "",
+      "title": {
+        "en": "Move-in record and house rules",
+        "bn": "Move-in record ও বাসার নিয়ম"
+      },
+      "body": {
+        "en": "Photograph existing damage, keep the inventory and note building access, waste instructions and quiet hours. Save the maintenance contact.",
+        "bn": "আগের damage-এর ছবি ও inventory রাখো। Access, waste ও quiet hours জেনে maintenance contact রাখো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "students-031",
+      "topic": "students",
+      "category": "Documents",
+      "country": "",
+      "title": {
+        "en": "Address and residence changes",
+        "bn": "ঠিকানা ও residence বদল"
+      },
+      "body": {
+        "en": "Ask the local authority and university which address changes must be reported and by when. Keep confirmation receipts and update your contact details.",
+        "bn": "কোন address change কোথায় ও কবে জানাতে হয় authority ও university-কে জিজ্ঞেস করো। Receipt রাখো এবং contact update করো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "students-032",
+      "topic": "students",
+      "category": "Campus",
+      "country": "",
+      "title": {
+        "en": "Enrolment, attendance and deadlines",
+        "bn": "Enrolment, attendance ও deadline"
+      },
+      "body": {
+        "en": "Save term dates, registration steps, attendance rules and assessment deadlines. Discuss absence or difficulty early with the responsible office.",
+        "bn": "Term date, registration, attendance ও assessment deadline রাখো। অনুপস্থিতি বা সমস্যা আগে দায়িত্বপ্রাপ্ত office-কে জানাও।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "students-033",
+      "topic": "students",
+      "category": "Campus",
+      "country": "",
+      "title": {
+        "en": "Academic integrity and referencing",
+        "bn": "Academic integrity ও referencing"
+      },
+      "body": {
+        "en": "Read your course rules on collaboration, citation and AI tools before submitting work. Keep sources and be able to explain what you submitted.",
+        "bn": "জমা দেওয়ার আগে collaboration, citation ও AI tools-এর course rules পড়ো। Source রাখো এবং নিজের জমা দেওয়া কাজ ব্যাখ্যা করতে পারো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "students-034",
+      "topic": "students",
+      "category": "Daily life",
+      "country": "",
+      "title": {
+        "en": "Health cover and appointments",
+        "bn": "Health cover ও appointment"
+      },
+      "body": {
+        "en": "Confirm enrolment in required health cover and how to arrange routine care. Keep insurance details, medicine documentation and the campus support contact.",
+        "bn": "প্রয়োজনীয় health cover ও routine care-এর ব্যবস্থা যাচাই করো। Insurance, medicine document ও campus support contact রাখো।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "students-035",
+      "topic": "students",
+      "category": "Money",
+      "country": "",
+      "title": {
+        "en": "Monthly budget and payment dates",
+        "bn": "মাসিক budget ও payment date"
+      },
+      "body": {
+        "en": "Plan tuition, rent, transport, food and an emergency reserve. Do not assume part-time earnings will cover all study costs.",
+        "bn": "Tuition, rent, transport, খাবার ও emergency reserve-এর budget করো। Part-time income-এ সব পড়াশোনার খরচ চলবে ধরে নিও না।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "students-036",
+      "topic": "students",
+      "category": "Safety",
+      "country": "",
+      "title": {
+        "en": "Job offers and account scams",
+        "bn": "চাকরির offer ও account scam"
+      },
+      "body": {
+        "en": "Verify offers with the employer or campus careers team. Do not share passwords, one-time codes or bank access, or let someone use your account for unexplained transfers.",
+        "bn": "Employer বা campus careers team-এ offer যাচাই করো। Password, OTP বা bank access দিও না; অজানা transfer-এর জন্য account ব্যবহার করতে দিও না।"
+      },
+      "kind": "preparation",
+      "source": "",
+      "publisher": "",
+      "checked": ""
+    },
+    {
+      "id": "rules-037",
+      "topic": "rules",
+      "category": "Public conduct",
+      "country": "Singapore",
+      "title": {
+        "en": "Keep streets clean",
+        "bn": "রাস্তা পরিষ্কার রাখো"
+      },
+      "body": {
+        "en": "Littering can lead to fines; vandalism carries serious penalties. Use bins and respect public property.",
+        "bn": "Littering-এ fine হতে পারে; vandalism-এর কঠোর শাস্তি আছে। Bin ব্যবহার করো ও public property রক্ষা করো।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/singapore/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-038",
+      "topic": "rules",
+      "category": "Public conduct",
+      "country": "Singapore",
+      "title": {
+        "en": "Vapes are prohibited",
+        "bn": "Vape নিষিদ্ধ"
+      },
+      "body": {
+        "en": "Do not bring, possess or use vapes or e-cigarettes in Singapore, including for personal use.",
+        "bn": "নিজের ব্যবহারের জন্যও Singapore-এ vape বা e-cigarette আনবে না, রাখবে না বা ব্যবহার করবে না।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/singapore/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-039",
+      "topic": "rules",
+      "category": "Public conduct",
+      "country": "Singapore",
+      "title": {
+        "en": "Smoking areas",
+        "bn": "Smoking area"
+      },
+      "body": {
+        "en": "Use designated smoking areas. Public parks, beaches and Orchard Road have smoking restrictions.",
+        "bn": "নির্ধারিত smoking area ব্যবহার করো। Public park, beach ও Orchard Road-এ smoking restrictions আছে।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/singapore/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-040",
+      "topic": "rules",
+      "category": "Public conduct",
+      "country": "Singapore",
+      "title": {
+        "en": "Public alcohol restrictions",
+        "bn": "Public alcohol-এর বিধি"
+      },
+      "body": {
+        "en": "Public drinking is generally restricted from 10:30pm to 7am, with licensed-venue exceptions. Liquor Control Zones have additional restrictions.",
+        "bn": "Licensed venue-এর exception ছাড়া সাধারণভাবে রাত 10:30 থেকে সকাল 7টা public drinking সীমাবদ্ধ। Liquor Control Zone-এ বাড়তি বিধি আছে।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/singapore/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-041",
+      "topic": "rules",
+      "category": "Safety",
+      "country": "Singapore",
+      "title": {
+        "en": "Official and bank impersonation scams",
+        "bn": "ভুয়া official ও bank scam"
+      },
+      "body": {
+        "en": "Be cautious of phone or online messages pretending to be officials or banks. Verify independently before responding.",
+        "bn": "Official বা bank পরিচয়ে ফোন ও online message সম্পর্কে সতর্ক থাকো। উত্তর দেওয়ার আগে আলাদাভাবে যাচাই করো।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/singapore/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-042",
+      "topic": "rules",
+      "category": "Documents",
+      "country": "Japan",
+      "title": {
+        "en": "Carry the required ID",
+        "bn": "প্রয়োজনীয় ID সঙ্গে রাখো"
+      },
+      "body": {
+        "en": "Carry your passport or Japanese residence card as applicable; be ready to show your immigration status.",
+        "bn": "প্রযোজ্য passport বা Japanese residence card সঙ্গে রাখো এবং immigration status দেখাতে প্রস্তুত থাকো।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/japan/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-043",
+      "topic": "rules",
+      "category": "Public conduct",
+      "country": "Japan",
+      "title": {
+        "en": "Use marked smoking areas",
+        "bn": "চিহ্নিত smoking area ব্যবহার"
+      },
+      "body": {
+        "en": "Street-smoking restrictions vary by city. Use designated areas and follow local signs.",
+        "bn": "Street smoking-এর বিধি city অনুযায়ী ভিন্ন। নির্ধারিত জায়গা ব্যবহার করো এবং sign মানো।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/japan/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-044",
+      "topic": "rules",
+      "category": "Safety",
+      "country": "Japan",
+      "title": {
+        "en": "Avoid street touts",
+        "bn": "Street tout এড়িয়ে চলো"
+      },
+      "body": {
+        "en": "Do not follow street touts into bars or clubs. Check menu prices and entry charges before ordering.",
+        "bn": "Street tout-এর সঙ্গে bar বা club-এ যেও না। Order-এর আগে menu price ও entry charge দেখো।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/japan/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-045",
+      "topic": "rules",
+      "category": "Safety",
+      "country": "Japan",
+      "title": {
+        "en": "Protect your drink and payment card",
+        "bn": "পানীয় ও payment card সুরক্ষিত রাখো"
+      },
+      "body": {
+        "en": "Do not leave drinks unattended. Keep track of charges and protect spare cards and cash at your accommodation.",
+        "bn": "পানীয় নজরের বাইরে রেখো না। Bill খেয়াল করো এবং অতিরিক্ত card ও cash থাকার জায়গায় নিরাপদে রাখো।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/japan/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-046",
+      "topic": "rules",
+      "category": "Public conduct",
+      "country": "Japan",
+      "title": {
+        "en": "Check event-specific restrictions",
+        "bn": "Event-এর বিশেষ বিধি দেখো"
+      },
+      "body": {
+        "en": "Local alcohol bans can apply in specific areas on particular days. Check signs and municipal event notices.",
+        "bn": "বিশেষ দিনে নির্দিষ্ট এলাকায় alcohol ban থাকতে পারে। Sign ও municipality-এর event notice দেখো।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/japan/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-047",
+      "topic": "rules",
+      "category": "Safety",
+      "country": "Thailand",
+      "title": {
+        "en": "Keep your passport, not a rental deposit",
+        "bn": "Rental deposit হিসেবে passport নয়"
+      },
+      "body": {
+        "en": "Do not hand over your passport as a guarantee to motorcycle or jet-ski rental businesses.",
+        "bn": "Motorcycle বা jet-ski rental-এর guarantee হিসেবে passport জমা দিও না।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-048",
+      "topic": "rules",
+      "category": "Safety",
+      "country": "Thailand",
+      "title": {
+        "en": "Drone registration first",
+        "bn": "আগে drone registration"
+      },
+      "body": {
+        "en": "An unregistered drone must not be flown. NBTC registration requirements also apply after entry or purchase; check all flight permissions.",
+        "bn": "Unregistered drone ওড়াবে না। প্রবেশ বা কেনার পর NBTC registration-এর শর্তও আছে; flight permission যাচাই করো।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-049",
+      "topic": "rules",
+      "category": "Public conduct",
+      "country": "Thailand",
+      "title": {
+        "en": "No vaping devices",
+        "bn": "Vaping device নয়"
+      },
+      "body": {
+        "en": "Possession or use of vaping devices and e-liquids is prohibited, including tourist personal use.",
+        "bn": "Tourist-এর ব্যক্তিগত ব্যবহারসহ vaping device ও e-liquid রাখা বা ব্যবহার নিষিদ্ধ।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-050",
+      "topic": "rules",
+      "category": "Culture",
+      "country": "Thailand",
+      "title": {
+        "en": "Monarchy and online comments",
+        "bn": "রাজপরিবার ও online মন্তব্য"
+      },
+      "body": {
+        "en": "Criticism of the Thai monarchy can be a serious criminal offence, including online posts and shared content.",
+        "bn": "Online post বা share করা content-সহ Thai monarchy-এর সমালোচনা গুরুতর অপরাধ হতে পারে।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-051",
+      "topic": "rules",
+      "category": "Safety",
+      "country": "Thailand",
+      "title": {
+        "en": "Respect beach warning flags",
+        "bn": "Beach-এর warning flag মানো"
+      },
+      "body": {
+        "en": "Follow lifeguard instructions and warning signs. Do not swim against a red-flag warning.",
+        "bn": "Lifeguard-এর নির্দেশনা ও warning sign মানো। Red flag-এর সতর্কতা অমান্য করে সাঁতার কেটো না।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/thailand/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-052",
+      "topic": "rules",
+      "category": "Transport",
+      "country": "United Arab Emirates",
+      "title": {
+        "en": "Use pedestrian crossings",
+        "bn": "Pedestrian crossing ব্যবহার"
+      },
+      "body": {
+        "en": "Cross roads only at designated pedestrian crossings; crossing elsewhere can result in penalties.",
+        "bn": "শুধু নির্ধারিত pedestrian crossing দিয়ে রাস্তা পার হও; অন্য জায়গায় পার হলে শাস্তি হতে পারে।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-053",
+      "topic": "rules",
+      "category": "Culture",
+      "country": "United Arab Emirates",
+      "title": {
+        "en": "Venue dress and Ramadan customs",
+        "bn": "Venue dress ও Ramadan-এর আচরণ"
+      },
+      "body": {
+        "en": "Follow venue dress codes and local Ramadan guidance. Check changed opening hours and religious-site instructions.",
+        "bn": "Venue dress code ও স্থানীয় Ramadan guidance মানো। বদলানো opening hours ও ধর্মীয় স্থানের নির্দেশনা দেখো।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-054",
+      "topic": "rules",
+      "category": "Public conduct",
+      "country": "United Arab Emirates",
+      "title": {
+        "en": "Swearing and rude gestures",
+        "bn": "গালি ও অশোভন ইশারা"
+      },
+      "body": {
+        "en": "Swearing and rude gestures, including online, can lead to prosecution. Keep disputes calm.",
+        "bn": "Online-সহ গালি ও অশোভন ইশারায় মামলা হতে পারে। বিরোধ শান্তভাবে সামলাও।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-055",
+      "topic": "rules",
+      "category": "Public conduct",
+      "country": "United Arab Emirates",
+      "title": {
+        "en": "Alcohol differs by emirate",
+        "bn": "Emirate অনুযায়ী alcohol-এর নিয়ম"
+      },
+      "body": {
+        "en": "Public drinking is illegal. Sharjah prohibits alcohol possession and consumption; other emirates have their own licensing rules.",
+        "bn": "Public drinking বেআইনি। Sharjah-এ alcohol রাখা ও পান নিষিদ্ধ; অন্য emirate-এর licensing rules আলাদা।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "rules-056",
+      "topic": "rules",
+      "category": "Culture",
+      "country": "United Arab Emirates",
+      "title": {
+        "en": "Photography restrictions",
+        "bn": "Photography-এর বিধি"
+      },
+      "body": {
+        "en": "Do not photograph people without permission or restricted government and military sites.",
+        "bn": "অনুমতি ছাড়া মানুষ বা নিষিদ্ধ সরকারি ও সামরিক স্থাপনার ছবি তুলো না।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/foreign-travel-advice/united-arab-emirates/safety-and-security",
+      "publisher": "UK FCDO travel advice",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "students-057",
+      "topic": "students",
+      "category": "Work",
+      "country": "Japan",
+      "title": {
+        "en": "Permission and the weekly limit",
+        "bn": "অনুমতি ও সাপ্তাহিক সীমা"
+      },
+      "body": {
+        "en": "Student part-time work requires permission. The general permitted limit is 28 hours a week; different limits apply during officially designated long school holidays.",
+        "bn": "Student part-time কাজের জন্য অনুমতি দরকার। সাধারণ সীমা সপ্তাহে 28 ঘণ্টা; নির্ধারিত দীর্ঘ school holiday-তে আলাদা সীমা প্রযোজ্য।"
+      },
+      "kind": "country",
+      "source": "https://www.studyinjapan.go.jp/en/work-in-japan/part-time-jobs/",
+      "publisher": "Study in Japan / JASSO",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "students-058",
+      "topic": "students",
+      "category": "Campus",
+      "country": "Japan",
+      "title": {
+        "en": "Study must remain the priority",
+        "bn": "পড়াশোনাই অগ্রাধিকার"
+      },
+      "body": {
+        "en": "Part-time work must not interfere with study. Poor attendance can affect residence renewal; prohibited entertainment-related work is not allowed.",
+        "bn": "কাজ পড়াশোনায় বাধা দেওয়া যাবে না। কম attendance residence renewal-এ প্রভাব ফেলতে পারে; নিষিদ্ধ entertainment-related কাজ করা যায় না।"
+      },
+      "kind": "country",
+      "source": "https://www.studyinjapan.go.jp/en/work-in-japan/part-time-jobs/",
+      "publisher": "Study in Japan / JASSO",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "students-059",
+      "topic": "students",
+      "category": "Work",
+      "country": "Canada",
+      "title": {
+        "en": "Eligible off-campus work",
+        "bn": "যোগ্য off-campus কাজ"
+      },
+      "body": {
+        "en": "Eligible students can work up to 24 hours per week off campus during regular academic sessions. Check every eligibility requirement and your permit before working.",
+        "bn": "যোগ্য student regular academic session-এ off-campus সপ্তাহে সর্বোচ্চ 24 ঘণ্টা কাজ করতে পারে। কাজের আগে সব eligibility ও permit যাচাই করো।"
+      },
+      "kind": "country",
+      "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
+      "publisher": "IRCC / Government of Canada",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "students-060",
+      "topic": "students",
+      "category": "Work",
+      "country": "Canada",
+      "title": {
+        "en": "Start dates and scheduled breaks",
+        "bn": "শুরুর দিন ও scheduled break"
+      },
+      "body": {
+        "en": "Do not start working before your study program begins. Full-time work during scheduled breaks has eligibility conditions; read IRCC guidance first.",
+        "bn": "Study program শুরুর আগে কাজ শুরু কোরো না। Scheduled break-এ full-time কাজের eligibility শর্ত আছে; আগে IRCC guidance পড়ো।"
+      },
+      "kind": "country",
+      "source": "https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/work/work-off-campus.html",
+      "publisher": "IRCC / Government of Canada",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "students-061",
+      "topic": "students",
+      "category": "Work",
+      "country": "Australia",
+      "title": {
+        "en": "Work limit while studying",
+        "bn": "Course চলাকালে কাজের সীমা"
+      },
+      "body": {
+        "en": "Most affected student visa holders are limited to 48 hours per fortnight while their course is in session. Check your own visa conditions and research-degree exceptions.",
+        "bn": "সংশ্লিষ্ট অধিকাংশ student visa holder course চলাকালে প্রতি fortnight-এ 48 ঘণ্টার সীমার আওতায় পড়ে। নিজের visa ও research-degree exception দেখো।"
+      },
+      "kind": "country",
+      "source": "https://immi.homeaffairs.gov.au/visas/already-have-a-visa/check-visa-details-and-conditions/see-your-visa-conditions?vcid=18",
+      "publisher": "Australian Department of Home Affairs",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "students-062",
+      "topic": "students",
+      "category": "Work",
+      "country": "Australia",
+      "title": {
+        "en": "Before your course starts",
+        "bn": "Course শুরুর আগে"
+      },
+      "body": {
+        "en": "Work before the course begins is generally restricted; prior-visa exceptions may apply. Confirm your grant conditions before accepting shifts.",
+        "bn": "Course শুরুর আগে কাজ সাধারণভাবে সীমাবদ্ধ; আগের visa-এর exception থাকতে পারে। Shift নেওয়ার আগে grant conditions দেখো।"
+      },
+      "kind": "country",
+      "source": "https://immi.homeaffairs.gov.au/visas/already-have-a-visa/check-visa-details-and-conditions/see-your-visa-conditions?vcid=18",
+      "publisher": "Australian Department of Home Affairs",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "students-063",
+      "topic": "students",
+      "category": "Work",
+      "country": "United Kingdom",
+      "title": {
+        "en": "Term-time limits depend on your course",
+        "bn": "Course অনুযায়ী term-time সীমা"
+      },
+      "body": {
+        "en": "Permitted term-time work can be 20 hours, 10 hours or none, depending on the course and sponsor. Your own immigration conditions control eligibility.",
+        "bn": "Course ও sponsor অনুযায়ী term-time অনুমতি 20 ঘণ্টা, 10 ঘণ্টা অথবা শূন্য হতে পারে। নিজের immigration conditions অনুযায়ী eligibility নির্ধারিত হয়।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-student",
+      "publisher": "UK Home Office",
+      "checked": "2026-11-26"
+    },
+    {
+      "id": "students-064",
+      "topic": "students",
+      "category": "Work",
+      "country": "United Kingdom",
+      "title": {
+        "en": "Check the type of work as well",
+        "bn": "কাজের ধরনও যাচাই করো"
+      },
+      "body": {
+        "en": "Student work restrictions cover the type of role as well as hours. Check the Appendix Student rules and university advice before self-employment or a permanent vacancy.",
+        "bn": "Student-এর কাজের ধরন ও hours—দুটির ওপর বিধি আছে। Self-employment বা permanent vacancy নেওয়ার আগে Appendix Student ও university advice দেখো।"
+      },
+      "kind": "country",
+      "source": "https://www.gov.uk/guidance/immigration-rules/immigration-rules-appendix-student",
+      "publisher": "UK Home Office",
+      "checked": "2026-11-26"
+    }
+  ]
+}

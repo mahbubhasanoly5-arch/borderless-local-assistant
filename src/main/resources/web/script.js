@@ -1,3 +1,5 @@
+// Website behavior: destination data, language controls, guide rendering and explicit location/Maps actions.
+// The HTML supplies the elements; this JavaScript reads selections and updates their content.
 const destinations = [
  {country:'Bangladesh',region:'South Asia',cities:[
   {name:'Dhaka',sights:['Lalbagh Fort','Ahsan Manzil','Bangladesh National Museum'],foods:['Kacchi biryani','Fuchka','Bakarkhani'],transit:['Traffic and routes vary; check current local or official transport information before travelling.','Compare available airport transfer options for your destination and confirm pickup details.']},
@@ -246,8 +248,11 @@ let translationRun=0;
 const translationCache=new Map();
 const translatedSources=new WeakMap();
 try{for(const [key,value] of Object.entries(JSON.parse(localStorage.getItem('borderless-translation-cache-v2')||'{}')))translationCache.set(key,value)}catch{}
+// Choose the interface label dictionary for the selected language, falling back to English.
 function strings(){return copy[language.value]||copy.en}
+// Assign textContent so a label is displayed as text rather than interpreted as HTML.
 function setText(id,value){$(id).textContent=value}
+// Load only the selected country data file and reuse the pending load instead of downloading every country.
 function loadCountryCities(code){
  window.GEONAMES_CITIES??=Object.create(null);
  if(window.GEONAMES_CITIES[code])return Promise.resolve(window.GEONAMES_CITIES[code]);
@@ -262,8 +267,11 @@ function loadCountryCities(code){
  pending.catch(()=>cityLoadPromises.delete(code));
  return pending;
 }
+// URL-encode the place and city so spaces and non-English names work in Maps searches.
 function mapLink(place, cityName){const q=encodeURIComponent(place+', '+cityName);return 'https://www.google.com/maps/search/?api=1&query='+q}
+// Build a transit-directions URL; include the origin only when a position was explicitly supplied.
 function directionsLink(place,cityName,origin){const params=new URLSearchParams({api:'1',destination:place+', '+cityName,travelmode:'transit'});if(origin)params.set('origin',origin.latitude+','+origin.longitude);return 'https://www.google.com/maps/dir/?'+params.toString()}
+// Combine curated guides with available directory city names for the chosen country.
 function citiesForCountry(destination){
  if(cityCatalogCache.has(destination.country))return cityCatalogCache.get(destination.country);
  const code=countryCodes[destination.country],rows=(window.GEONAMES_CITIES&&window.GEONAMES_CITIES[code])||[];
@@ -272,9 +280,12 @@ function citiesForCountry(destination){
  const directory=rows.filter(row=>!seen.has(row[0].toLocaleLowerCase())).map(row=>({name:row[0],asciiName:row[1],adminCode:row[2],population:row[3],featured:false}));
  const catalog=[...featured,...directory];cityCatalogCache.set(destination.country,catalog);return catalog;
 }
+// Match a typed city name without case differences.
 function findCity(destination,name){return citiesForCountry(destination).find(item=>item.name.toLocaleLowerCase()===name.trim().toLocaleLowerCase())}
+// Hide the custom city suggestion list after selection.
 function closeCityPicker(){$('city-picker').hidden=true}
 let matchingCountries=[];
+// Filter country choices as the user types and update the custom picker.
 function renderCountryOptions(query='',open=true){
  const picker=$('country-picker'),list=$('country-options-list');
  const term=query.trim().toLocaleLowerCase();
@@ -287,10 +298,12 @@ function renderCountryOptions(query='',open=true){
  picker.hidden=!open||matchingCountries.length===0;
  country.setAttribute('aria-expanded',String(!picker.hidden));
 }
+// Apply a country choice and refresh its dependent city selection.
 function selectCountry(destination){
  country.value=destination.country;renderCountryOptions('',false);refreshCities();
  if(language.value!=='en')translateVisibleContent();
 }
+// Update interface labels and document language when the language selector changes.
 function applyLanguage(){
  restoreTranslatedTextNodes();
  const s=strings();
@@ -315,6 +328,7 @@ function applyLanguage(){
  if(hadResults)renderDestination();
  else if(language.value!=='en')translateVisibleContent();
 }
+// Rebuild city choices for the selected country and optionally preserve the current city.
 function refreshCities(preserveCity=false){
  const previousCity=preserveCity?city.value:'';
  const d=destinations.find(item=>item.country.toLocaleLowerCase()===country.value.trim().toLocaleLowerCase());
@@ -340,6 +354,7 @@ function refreshCities(preserveCity=false){
  updateCitySelection();
  selectedDestination=null;$('results').hidden=true;
 }
+// Create the visible city suggestions for the current search text.
 function renderCityOptions(filter=''){
  const d=destinations.find(item=>item.country===country.value);
  const picker=$('city-picker');
@@ -365,6 +380,7 @@ function renderCityOptions(filter=''){
  list.onscroll=()=>{if(shown<matches.length&&list.scrollTop+list.clientHeight>=list.scrollHeight-50)appendNextPage()};
  appendNextPage();
 }
+// Keep the visible city input synchronized with the selected city value.
 function updateCitySelection(){
  const d=destinations.find(item=>item.country===country.value);
  const match=d&&findCity(d,city.value);
@@ -372,12 +388,14 @@ function updateCitySelection(){
  $('show-button').disabled=!match;
  return Boolean(match);
 }
+// Keep the country input and its dependent controls synchronized.
 function updateCountrySelection(){
  const match=destinations.find(item=>item.country.toLocaleLowerCase()===country.value.trim().toLocaleLowerCase());
  if(match)country.value=match.country;
  refreshCities();
  return Boolean(match);
 }
+// Collect readable page text for translation while excluding controls and code.
 function translatableTextNodes(){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  const nodes=[];
@@ -394,6 +412,7 @@ function translatableTextNodes(){
  }
  return nodes;
 }
+// Restore original text before translating to another language to avoid translating an earlier translation.
 function restoreTranslatedTextNodes(){
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
  let node;
@@ -402,6 +421,7 @@ function restoreTranslatedTextNodes(){
   if(source!==undefined)node.nodeValue=source.leading+source.text+source.trailing;
  }
 }
+// Translate visible guide text asynchronously and avoid applying results for an old language selection.
 async function translateVisibleContent(){
  const run=++translationRun,target=language.value;
  const note=$('language-note');
@@ -429,11 +449,13 @@ async function translateVisibleContent(){
   note.textContent='Free translation is temporarily unavailable or rate-limited; English text remains visible. Check your internet connection and try again later.';
  }
 }
+// Decode text entities from the provider response before displaying the translated text.
 function decodeTranslation(value){
  const decoder=document.createElement('textarea');
  decoder.innerHTML=String(value??'');
  return decoder.value;
 }
+// Try the app translation endpoint and use the supported direct-provider fallback when needed.
 async function requestFreeTranslations(target,texts){
  if(location.protocol!=='file:'){
   try{
@@ -444,6 +466,7 @@ async function requestFreeTranslations(target,texts){
  }
  return {translations:await translateDirectTexts(target,texts)};
 }
+// Request translations directly from the free provider in batches of four, preserving the original text order.
 async function translateDirectTexts(target,texts){
  const results=new Array(texts.length),code=target==='zh'?'zh-CN':target;
  async function translateOne(text){
@@ -464,6 +487,7 @@ async function translateDirectTexts(target,texts){
  }
  return results;
 }
+// Split long text by UTF-8 byte length to stay within free translation request limits.
 function splitFreeTranslationText(text,maxBytes){
  const words=text.trim().split(/\s+/),chunks=[];let current='';
  for(const word of words){const candidate=current?current+' '+word:word;
@@ -471,13 +495,16 @@ function splitFreeTranslationText(text,maxBytes){
  }
  if(current)chunks.push(current);return chunks;
 }
+// Display a user-readable status and translate it when a non-English language is selected.
 function setStatus(message){$('status').textContent=message;if(language.value!=='en')translateVisibleContent()}
+// Update remembered prompt labels after changing the page language.
 function translateCachedSelectPrompts(){
  for(const option of document.querySelectorAll('select option[value=""]')){
   const source=option.textContent.trim(),translated=translationCache.get(language.value+'|'+source);
   if(translated)option.textContent=translated;
  }
 }
+// Load photo metadata and attribution asynchronously, leaving a fallback when a lookup fails.
 function loadPhoto(title,image,credit,fallback,caption){
  fallback.hidden=true;
  image.addEventListener('error',()=>{image.hidden=true;credit.hidden=true;fallback.hidden=true},{once:true});
@@ -497,6 +524,7 @@ function loadPhoto(title,image,credit,fallback,caption){
   })
   .catch(()=>{image.hidden=true;fallback.hidden=true});
 }
+// Ask Wikipedia for matching attraction/food articles with extracts and thumbnail metadata.
 async function searchWikiPages(cityCountry,topic,dish=''){
  const cacheKey=(cityCountry+'|'+topic+'|'+dish).toLocaleLowerCase();
  if(wikiDiscoveryCache.has(cacheKey))return wikiDiscoveryCache.get(cacheKey);
@@ -512,6 +540,7 @@ async function searchWikiPages(cityCountry,topic,dish=''){
  wikiDiscoveryCache.set(cacheKey,request);
  try{return await request}catch(error){wikiDiscoveryCache.delete(cacheKey);throw error}
 }
+// Turn article results into visible cards and attach explicit source/Maps actions.
 function renderDiscoveryCards(target,pages,cityCountry,append,topic='places'){
  if(!append)target.replaceChildren();
  target.querySelectorAll('.attraction-loading,.attraction-note').forEach(node=>node.remove());
@@ -529,6 +558,7 @@ function renderDiscoveryCards(target,pages,cityCountry,append,topic='places'){
  });
  if(language.value!=='en')translateVisibleContent();
 }
+// Offer an explicit broader Maps search alongside the available discovery results.
 function addAllPlacesMapLink(target,cityCountry){
  target.querySelector('.all-places-map-link')?.remove();
  const link=document.createElement('a');link.className='entry-link all-places-map-link';
@@ -538,6 +568,7 @@ function addAllPlacesMapLink(target,cityCountry){
  target.prepend(link);
  if(language.value!=='en')translateVisibleContent();
 }
+// Load attraction articles for the active city and retain featured starter places.
 function loadCityAttractions(cityCountry,featured){
  const target=$('places-list'),selection=cityCountry.toLocaleLowerCase();
  const isStillSelected=()=>selectedDestination&&(`${selectedDestination.c.name}, ${selectedDestination.d.country}`).toLocaleLowerCase()===selection;
@@ -555,6 +586,7 @@ function loadCityAttractions(cityCountry,featured){
   addAllPlacesMapLink(target,cityCountry);
  });
 }
+// Find food-related articles for the current city and display loading or failure feedback.
 function loadCityFoodSpots(cityCountry){
  const target=$('food-list'),selection=cityCountry.toLocaleLowerCase();
  const isStillSelected=()=>selectedDestination&&(`${selectedDestination.c.name}, ${selectedDestination.d.country}`).toLocaleLowerCase()===selection;
@@ -572,6 +604,7 @@ function loadCityFoodSpots(cityCountry){
   const note=document.createElement('p');note.className='listing-note attraction-note';note.textContent=language.value==='bn'?'আরও খাবার/দোকানের নাম load hoyni. নিচের Maps link-e current restaurant, rating ও menu খুঁজুন।':'More food and restaurant names could not be loaded. Use the Maps link below for current places, ratings and menus.';target.append(note);
  });
 }
+// Use location only for a user-requested directions action; keep a search fallback when it is unavailable.
 function openDirections(place,cityName){
  const s=strings();
  const tab=window.open('about:blank','_blank');
@@ -586,6 +619,7 @@ function openDirections(place,cityName){
   go(currentLocation);setStatus(language.value==='bn'?'Google Maps-এ আপনার অবস্থান থেকে পথ খুলছে…':'Opening directions from your location in Google Maps…');
  },()=>{tab.close();setStatus(s.locationDenied)},{enableHighAccuracy:false,timeout:12000,maximumAge:300000});
 }
+// Find related restaurant/market article names to supplement a food card.
 function loadFoodShopNames(food,cityName,card){
  const area=document.createElement('div');area.className='food-shop-results';
  const heading=document.createElement('h6');heading.textContent=language.value==='bn'?'এই খাবারের দোকানের নামের ধারণা':'Shop name ideas for this food';area.append(heading);
@@ -611,6 +645,7 @@ function loadFoodShopNames(food,cityName,card){
   const note=document.createElement('p');note.className='listing-note';note.textContent=language.value==='bn'?'দোকানের নাম load হয়নি। Maps-এ বর্তমান দোকান ও rating দেখুন।':'Shop names could not be loaded. Search Maps for current shops and ratings.';area.append(note);
  });
 }
+// Reuse card creation for the selected guide section instead of duplicating its layout.
 function renderList(id,items,type,cityName){
  const target=$(id);target.replaceChildren();
  items.forEach(value=>{
@@ -642,6 +677,7 @@ function renderList(id,items,type,cityName){
   const note=document.createElement('p');note.className='listing-note';note.textContent=language.value==='bn'?'Maps-এ restaurant-er নাম, rating ও menu listing-এ থাকলে দেখাবে। এই app rating যাচাই বা নিজে থেকে নির্ধারণ করে না।':'Google Maps may show restaurant names, ratings and menus when listed. This app does not verify or invent ratings.';target.append(note);
  }
 }
+// Show targeted directory/search links when curated local details are limited.
 function renderDirectoryLinks(id,queries,cityCountry){
  const target=$(id);target.replaceChildren();
  queries.forEach(item=>{
@@ -654,6 +690,7 @@ function renderDirectoryLinks(id,queries,cityCountry){
 }
 let databaseCitiesRequest;
 const databaseGuideCache=new Map();
+// Render rules or transit rows returned by the Java JSON API.
 function renderDatabaseEntries(target,entries,kind){
  target.replaceChildren();
  if(!entries.length){
@@ -671,6 +708,7 @@ function renderDatabaseEntries(target,entries,kind){
   row.append(description);target.append(row);
  });
 }
+// Look up the selected city in the Java API and load its available language-specific rules and transit notes.
 async function renderDatabaseGuide(cityName){
  const card=$('database-guide-card');
  card.hidden=true;
@@ -699,6 +737,7 @@ async function renderDatabaseGuide(cityName){
   card.hidden=true;
  }
 }
+// Display bundled country advice and source links even when no database city guide exists.
 function renderPublicLocalGuide(d,c){
  const bn=language.value==='bn';
  const add=(id,title,text,url,label)=>{
@@ -762,6 +801,7 @@ function renderPublicLocalGuide(d,c){
   add('student-guide-list',bn?'Japan: student work ও residence':'Japan: student work and residence',bn?'Part-time কাজের আগে অতিরিক্ত activity permission প্রয়োজন। আপনার permit-এর hours ও restrictions, residence expiry ও registration Immigration Services Agency-তে যাচাই করুন।':'Part-time student work requires permission for activities outside the student status. Check your permit’s hours and restrictions, residence expiry and registration with the Immigration Services Agency.','https://www.moj.go.jp/isa/support/guidance/index.html?hl=en','Japan Immigration Services Agency');
  }
 }
+// Refresh the selected city sections and shareable URL after destination selection.
 function renderDestination(){
  const d=destinations.find(item=>item.country===country.value);
  if(!d||!city.value)return;
@@ -788,6 +828,7 @@ function renderDestination(){
  if(c.featured)c.transit.forEach((text,index)=>{const item=document.createElement('div');item.className='entry';const h=document.createElement('h4');h.textContent=index===0?(language.value==='bn'?'শহরের ভেতরে':'Around the city'):(language.value==='bn'?'পৌঁছানো ও সংযোগ':'Arriving / connecting');item.append(h);const p=document.createElement('p');p.textContent=text;item.append(p);target.append(item)});
  else renderDirectoryLinks('transit-list',[{title:'Public transport and routes',query:'public transport and transit routes'}],c.name+', '+d.country);
  renderPublicLocalGuide(d,c);
+ window.renderEnhancedGuides?.(d,c);
  renderDatabaseGuide(c.name);
  if(d.country==='Myanmar'){
   const warning=document.createElement('div');warning.className='entry directory-entry';
@@ -799,6 +840,7 @@ function renderDestination(){
  $('results').hidden=false;
  if(language.value!=='en')translateVisibleContent();
 }
+// Resolve the typed destination, show a helpful message for no match and render the chosen guide.
 function runSearch(){
  const term=search.value.trim().toLocaleLowerCase();
  if(!term){setStatus('');$('results').hidden=true;return}
@@ -812,12 +854,14 @@ function runSearch(){
  setStatus(hits.length>1?(language.value==='bn'?hits.length+'টি মিলেছে; প্রথমটি দেখানো হচ্ছে।':hits.length+' matching destinations; showing the first.'):'' );
  }else{$('results').hidden=true;searchOwnPlace(term)}
 }
+// Estimate great-circle distance between two coordinates; this is not a route distance.
 function distanceKm(a,b){
  const rad=value=>value*Math.PI/180,lat1=rad(a[0]),lat2=rad(b[0]),dLat=lat2-lat1,dLon=rad(b[1]-a[1]);
  const value=Math.sin(dLat/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(dLon/2)**2;
  return 6371*2*Math.atan2(Math.sqrt(value),Math.sqrt(1-value));
 }
 let globalLocationsPromise;
+// Load the worldwide location directory only when needed and share the pending request.
 function loadGlobalLocations(){
  if(window.BORDERLESS_LOCATIONS)return Promise.resolve(window.BORDERLESS_LOCATIONS);
  if(globalLocationsPromise)return globalLocationsPromise;
@@ -827,6 +871,7 @@ function loadGlobalLocations(){
   tag.onerror=()=>{globalLocationsPromise=null;tag.remove();reject(new Error('Directory unavailable'))};document.head.append(tag);
  });return globalLocationsPromise;
 }
+// Convert a world-directory result into the country/city choice used by the guide UI.
 async function selectLocationRow(row){
  const d=destinations.find(item=>countryCodes[item.country]===row[2]);
  if(!d)throw new Error('Country unavailable');
@@ -836,6 +881,7 @@ async function selectLocationRow(row){
  country.value=d.country;refreshCities();city.value=row[0];updateCitySelection();closeCityPicker();search.value='';renderDestination();
  return d;
 }
+// Request foreground browser location, find nearby directory candidates and require confirmation of the suggested city.
 function useMyLocation(){
  const s=strings(),control=$('location-button');
  if(!navigator.geolocation){setStatus(s.locationUnsupported);return}
@@ -868,6 +914,7 @@ function useMyLocation(){
  },()=>{control.disabled=false;setStatus(s.locationDenied)},{enableHighAccuracy:true,timeout:25000,maximumAge:0});
 }
 let placeSearchRun=0;
+// Search worldwide location rows so users can start from their own city, not just curated destinations.
 async function searchOwnPlace(term){
  const run=++placeSearchRun;
  setStatus(language.value==='bn'?'বিশ্বের শহরের তালিকায় খোঁজা হচ্ছে…':'Searching the worldwide city directory…');
@@ -908,6 +955,7 @@ city.addEventListener('keydown',event=>{if(event.key==='Escape')closeCityPicker(
 let searchDebounce;
 search.addEventListener('input',()=>{clearTimeout(searchDebounce);searchDebounce=setTimeout(runSearch,300)});
 applyLanguage();
+// Read country/city query parameters so a shared guide link opens the intended destination.
 function restoreDestinationFromUrl(){
  const params=new URLSearchParams(window.location.search),requestedCountry=params.get('country'),requestedCity=params.get('city');
  if(!requestedCountry||!requestedCity)return;

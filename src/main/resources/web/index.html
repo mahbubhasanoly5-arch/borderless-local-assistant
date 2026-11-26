@@ -1,14 +1,20 @@
 <!doctype html>
+<!-- Website structure. IDs connect these controls to script.js; classes connect them to styles.css. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Use the real device width so the responsive layout works on phones as well as desktops. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f3f5ef">
   <meta name="description" content="Explore destination guides, local food, getting around and location-based directions around the world.">
   <title>Borderless Local — World Travel Guide</title>
-  <link rel="stylesheet" href="styles.css?v=travel-094">
+  <!-- Load the stylesheet; its version query helps browsers fetch the updated design. -->
+  <link rel="stylesheet" href="styles.css?v=guide-096">
+  <!-- Load directory data before the main script; defer waits until the HTML has been parsed. -->
   <script src="cities500.js?v=local-guides-4" defer></script>
-  <script src="script.js?v=local-guides-4" defer></script>
+  <script src="guide-library.js?v=guide-096" defer></script>
+  <script src="script.js?v=guide-096" defer></script>
+  <!-- Provide the app name/icons/display mode to browsers that support web-app installation. -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,6 +24,7 @@
 </head>
 <body>
   <main class="shell">
+    <!-- Persistent brand and language controls sit above the destination content. -->
     <header class="topbar">
       <a class="brand" href="./" aria-label="Borderless Local home">
         <span class="brand-mark" aria-hidden="true"><span></span></span>
@@ -45,6 +52,7 @@
     </header>
     <p class="language-note" id="language-note">Interface is available in English and Bengali. Other language choices currently use English; destination names and guide details are in English.</p>
 
+    <!-- Introduce the travel guide with a responsive photo/banner area. -->
     <section class="hero">
       <div class="hero-copy">
         <div class="eyebrow"><span class="status-dot"></span><span id="eyebrow-text">START YOUR WORLD JOURNEY HERE</span></div>
@@ -55,10 +63,12 @@
       <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun"></div><div class="art-pin"><span></span></div><div class="art-label label-top">WORLDWIDE</div><div class="art-label label-bottom">GO YOUR OWN WAY</div><div class="art-line"></div></div>
     </section>
 
+    <!-- The Android download link is separate from browser web-app installation. -->
     <section class="android-download" aria-label="Download Android app">
       <div><span class="eyebrow">TAKE THE GUIDE WITH YOU</span><h2>Borderless Local for Android</h2><p>Free preview app · Android only · about 154 MB. Download the APK, open it on your Android phone, then choose Install. This preview is not on Google Play; online photos, translation and Maps need internet.</p><p lang="bn">Android ফোনে APK download করে খুলে Install করো। iPhone-এ APK চলবে না। এটি পরীক্ষামূলক সংস্করণ।</p></div>
       <a class="android-download-button" href="https://github.com/mahbubhasanoly5-arch/borderless-local-assistant/releases/download/v0.3.1-preview/Borderless-Local-0.3.1-debug.apk">Download Android App 0.3.1 ↓</a>
     </section>
+    <!-- The Android download link is separate from browser web-app installation. -->
     <section class="android-download" aria-label="Use on iPhone">
       <div><span class="eyebrow">YOUR IPHONE TRAVEL COMPANION</span><h2>Keep Borderless Local on your iPhone</h2><p>Open this website in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add. Your guide opens from its own icon. Internet is required.</p><p lang="bn">Safari-তে খোলো → Share → Add to Home Screen → Add। আলাদা icon থেকে guide খুলতে পারবে। Internet লাগবে।</p><p id="install-status" class="no-translate" role="status" aria-live="polite"></p><p id="install-help" class="no-translate" tabindex="-1" hidden></p></div>
       <button class="android-download-button no-translate" id="install-app" type="button" aria-controls="install-help" aria-expanded="false">Add app to your device</button>
