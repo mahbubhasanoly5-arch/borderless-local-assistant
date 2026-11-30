@@ -4,7 +4,7 @@ name: borderless_local_assistant
 description: Travel and study abroad city guide.
 publish_to: none
 # App version and build number used when producing installable Android/Windows builds.
-version: 0.9.6+19
+version: 0.9.7+20
 environment:
   sdk: '>=3.4.0 <4.0.0'
 dependencies:

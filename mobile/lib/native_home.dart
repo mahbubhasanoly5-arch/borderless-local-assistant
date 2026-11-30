@@ -1,4 +1,6 @@
+// Main native home screen: destination search, saved/recent cities, location and bottom navigation.
 import 'travel_cover.dart';
+import 'destination_content.dart';
 import 'practical_guides.dart';
 import 'dart:convert';
 
@@ -11,6 +13,7 @@ import 'city_visuals.dart';
 import 'travel_checklist.dart';
 import 'app_language.dart';
 
+// A callback lets Home open a city without importing the root app and creating a circular dependency.
 typedef OpenCity = void Function(
   BuildContext context,
   Map<String, dynamic> city,
@@ -27,9 +30,11 @@ class NativeHome extends StatefulWidget {
 }
 
 class _NativeHomeState extends State<NativeHome> {
+  // Controllers keep typed text and scroll position across rebuilds; dispose them when Home is removed.
   final _search = TextEditingController();
   final _scroll = ScrollController();
   List<Map<String, dynamic>> _cities = [];
+  // A Set prevents duplicate bookmarks; Recent stays ordered in a List.
   Set<String> _saved = {};
   List<String> _recent = [];
   int _section = 0;
@@ -39,6 +44,7 @@ class _NativeHomeState extends State<NativeHome> {
   bool _directoryLoading = false;
   String? _directoryError;
   int _directoryRequest = 0;
+  // Map readable country names to two-letter codes used by the bundled city directory.
   final _countryCodes = <String, String>{
     'Bangladesh': 'BD',
     'Australia': 'AU',
@@ -85,7 +91,7 @@ class _NativeHomeState extends State<NativeHome> {
     'Switzerland': 'CH',
     'Taiwan': 'TW',
   };
-  bool _bn = true;
+  bool _bn = false;
   bool _locating = false;
   bool _loading = true;
   String? _error;
@@ -93,6 +99,7 @@ class _NativeHomeState extends State<NativeHome> {
   String _api = '';
   int _tab = 0;
   String t(String en, String bn) => AppLanguage.text(en, bn, useBangla: _bn);
+  // Update visible labels immediately, then ask the platform bridge to remember the language.
   Future<void> _chooseLanguage(String value) async {
     if (!AppLanguage.names.containsKey(value)) return;
     setState(() {
@@ -106,15 +113,19 @@ class _NativeHomeState extends State<NativeHome> {
     }
   }
 
+  // Use a stable directory ID, or a country/name pair, to identify saved cities.
   String keyFor(Map<String, dynamic> c) =>
       c['directoryId'] as String? ?? '${c['country']}|${c['name']}';
+  // Merge bundled, saved and newly loaded directory records by city key to avoid duplicate cards.
   List<Map<String, dynamic>> get _available => {
         for (final city in [..._cities, ..._storedDirectory, ..._directory])
           keyFor(city): city,
       }.values.toList();
+  // Resolve stored city keys back to the full records needed to display their cards.
   List<Map<String, dynamic>> _recordsFor(Set<String> keys) => _available
       .where((city) => city['directory'] == true && keys.contains(keyFor(city)))
       .toList();
+  // Load the chosen country directory and ignore results if the user has already selected another country.
   Future<void> _selectCountry(String name) async {
     final request = ++_directoryRequest;
     setState(() {
@@ -169,12 +180,14 @@ class _NativeHomeState extends State<NativeHome> {
     }
   }
 
+  // Flutter calls this once when the screen is created; start its initial loading here.
   @override
   void initState() {
     super.initState();
     _load();
   }
 
+  // Release controllers, timers or requests when this screen leaves the widget tree.
   @override
   void dispose() {
     _search.dispose();
@@ -182,6 +195,7 @@ class _NativeHomeState extends State<NativeHome> {
     super.dispose();
   }
 
+  // Open the searchable world directory and handle the city returned by that screen.
   Future<void> _world(String action) async {
     if (action == 'location') {
       await _nearMe();
@@ -196,6 +210,7 @@ class _NativeHomeState extends State<NativeHome> {
     if (row != null && mounted) await _openWorldRow(row);
   }
 
+  // Convert a compact directory row into the city record expected by the native guide screen.
   Future<void> _openWorldRow(List<dynamic> row) async {
     final names = await WorldDirectory.countries();
     if (!mounted) return;
@@ -231,6 +246,7 @@ class _NativeHomeState extends State<NativeHome> {
     await _open(city);
   }
 
+  // Request a foreground position, compare city-centre distances locally, then let the user confirm the suggestion.
   Future<void> _nearMe() async {
     if (_locating) return;
     setState(() => _locating = true);
@@ -319,6 +335,7 @@ class _NativeHomeState extends State<NativeHome> {
     }
   }
 
+  // Select the bottom-navigation section and clear the previous topic filter.
   void _changeTab(int value) {
     setState(() {
       _tab = value;
@@ -328,6 +345,7 @@ class _NativeHomeState extends State<NativeHome> {
     if (_scroll.hasClients) _scroll.jumpTo(0);
   }
 
+  // Restore local preferences and bundled city data needed by Home, Saved and Recent.
   Future<void> _load() async {
     try {
       final data = jsonDecode(
@@ -353,7 +371,7 @@ class _NativeHomeState extends State<NativeHome> {
           _bn = savedLanguage == 'bn';
         }
       } catch (_) {
-        /* Older installations start in Bangla. */
+        /* Use English when no saved language can be restored. */
       }
       final countryNames = await WorldDirectory.countries();
       for (final entry in countryNames.entries) {
@@ -409,6 +427,7 @@ class _NativeHomeState extends State<NativeHome> {
     }
   }
 
+  // Toggle a city bookmark and persist its record; preserve the previous state if saving fails.
   Future<void> _save(Map<String, dynamic> city) async {
     if (_savingLibrary) return;
     final next = Set<String>.from(_saved);
@@ -443,6 +462,7 @@ class _NativeHomeState extends State<NativeHome> {
     }
   }
 
+  // Open the connection settings and reload them after the user returns.
   Future<void> _settings() async {
     final value = await Navigator.of(context).push<String>(
       MaterialPageRoute(
@@ -452,7 +472,9 @@ class _NativeHomeState extends State<NativeHome> {
     if (mounted && value != null) setState(() => _api = value);
   }
 
+  // Remember this city in Recent, then open its native guide with the selected topic.
   Future<void> _open(Map<String, dynamic> city) async {
+    city = enrichDestination(city, _cities);
     final key = keyFor(city);
     final recent = [
       key,
@@ -483,6 +505,7 @@ class _NativeHomeState extends State<NativeHome> {
       );
   }
 
+  // Reuse one destination card with its photo, name and bookmark action.
   Widget _photoCard(Map<String, dynamic> city, {double width = 244}) =>
       SizedBox(
         width: width,
@@ -544,6 +567,7 @@ class _NativeHomeState extends State<NativeHome> {
                 ])),
       );
 
+  // Keep the typed query in a controller and rebuild the filtered city results as it changes.
   Widget _searchField() => TextField(
         controller: _search,
         onChanged: (_) => setState(() {}),
@@ -567,8 +591,10 @@ class _NativeHomeState extends State<NativeHome> {
                 borderSide: BorderSide.none)),
       );
 
+  // Connect the photo banner Explore action to the Explore tab.
   Widget _hero() => TravelCover(onExplore: () => _changeTab(1));
 
+  // Provide direct access to local advice, rules and student preparation inside the app.
   Widget _guideShortcuts() => Padding(
         padding: const EdgeInsets.symmetric(vertical: 14),
         child: Wrap(spacing: 10, runSpacing: 10, children: [
@@ -590,6 +616,7 @@ class _NativeHomeState extends State<NativeHome> {
         ]),
       );
 
+  // Describe the visible widgets from the current state; Flutter can call this many times.
   @override
   Widget build(BuildContext context) {
     final countries = _countryCodes.keys.toList()..sort();

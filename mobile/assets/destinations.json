@@ -509,6 +509,42 @@
           "Buses, subway and trains connect sights; allow extra time at busy periods.",
           "Shinkansen and regional trains connect Kyoto to other cities; confirm station and ticket details."
         ]
+      },
+      {
+        "name": "Osaka",
+        "sights": [
+          "Osaka Castle",
+          "Dotonbori",
+          "Osaka Aquarium Kaiyukan"
+        ],
+        "foods": [
+          "Takoyaki",
+          "Okonomiyaki",
+          "Kushikatsu"
+        ],
+        "transit": [
+          "City travel: Osaka Metro connects Umeda, Shinsaibashi, Namba and Tennoji on the Midosuji Line. Check the operator route map for your destination and station exit.",
+          "Kansai Airport: compare Nankai services toward Namba and JR-West services for your hotel area. Airport Station connects to Terminal 1; Terminal 2 uses a connecting shuttle.",
+          "Before boarding: confirm the operator, direction, ticket or IC-card acceptance, any limited-express supplement and the final departure for your return trip."
+        ],
+        "sources": [
+          {
+            "label": "Osaka official sightseeing guide",
+            "url": "https://osaka-info.jp/en/osaka/basic/popular-spot/"
+          },
+          {
+            "label": "Osaka official food guide",
+            "url": "https://osaka-info.jp/en/gourmet/"
+          },
+          {
+            "label": "Osaka Metro route map",
+            "url": "https://subway-tr.osakametro.co.jp/en/guide/routemap.php"
+          },
+          {
+            "label": "Kansai Airport rail access",
+            "url": "https://www.kansai-airport.or.jp/en/access/from-airport/train"
+          }
+        ]
       }
     ]
   },

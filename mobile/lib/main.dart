@@ -1,3 +1,8 @@
+// App entry point, shared theme and the city guide screens.
+// Reading tip: async/await waits for data without blocking the screen; setState rebuilds changed UI.
+// import makes another library available; class groups data and behavior; final prevents reassignment.
+// List is an ordered collection; Map stores key/value pairs; ? allows null; _ names are library-private.
+// StatelessWidget has no separate mutable State object; StatefulWidget creates one for changing screen data.
 import 'practical_guides.dart';
 import 'app_language.dart';
 
@@ -13,11 +18,14 @@ import 'city_visuals.dart';
 import 'native_discovery.dart';
 import 'place_details.dart';
 
+// Dart starts here. runApp attaches our root widget to the Flutter engine.
 void main() => runApp(const BorderlessApp());
 
+// This root widget configures the app; changing search and navigation state belongs to its child screens.
 class BorderlessApp extends StatelessWidget {
   const BorderlessApp({super.key, this.guideBundle});
   final AssetBundle? guideBundle;
+  // Describe the visible widgets from the current state; Flutter can call this many times.
   @override
   Widget build(BuildContext context) => MaterialApp(
         title: 'Borderless Local',
@@ -28,6 +36,7 @@ class BorderlessApp extends StatelessWidget {
             seedColor: const Color(0xffdb810c),
             surface: const Color(0xffffefdc),
           ).copyWith(primary: const Color(0xffa8490c), onPrimary: Colors.white),
+          // Keep the warm travel palette in one theme instead of repeating colors in every screen.
           scaffoldBackgroundColor: const Color(0xffd7a56d),
           appBarTheme: const AppBarTheme(
             backgroundColor: Color(0xffd7a56d),
@@ -54,6 +63,7 @@ class BorderlessApp extends StatelessWidget {
             style: OutlinedButton.styleFrom(minimumSize: const Size(48, 48)),
           ),
         ),
+        // Normal startup uses NativeHome; a supplied bundle selects the testable bundled-guide screen.
         home: guideBundle == null
             ? NativeHome(
                 openCity: (context, city, bangla, api, section) {
@@ -73,6 +83,7 @@ class BorderlessApp extends StatelessWidget {
       );
 }
 
+// Alternative bundled-guide screen used when an AssetBundle is supplied, including widget tests.
 class GuideHome extends StatefulWidget {
   const GuideHome({super.key, this.guideBundle});
   final AssetBundle? guideBundle;
@@ -84,10 +95,11 @@ class _GuideHomeState extends State<GuideHome> {
   List<Map<String, dynamic>> _cities = [];
   String _query = '';
   String? _loadError;
-  bool _bangla = true;
+  bool _bangla = false;
   String _apiUrl = ServerSettings.defaultUrl;
   String t(String en, String bn) =>
       AppLanguage.text(en, bn, useBangla: _bangla);
+  // Flutter calls this once when the screen is created; start its initial loading here.
   @override
   void initState() {
     super.initState();
@@ -95,11 +107,13 @@ class _GuideHomeState extends State<GuideHome> {
     _loadSettings();
   }
 
+  // Restore the selected server address before requesting online city information.
   Future<void> _loadSettings() async {
     final value = await ServerSettings.load();
     if (mounted) setState(() => _apiUrl = value);
   }
 
+  // Open Settings and use the address returned when the user saves it.
   Future<void> _settings() async {
     final value = await Navigator.of(context).push<String>(
       MaterialPageRoute(
@@ -110,6 +124,7 @@ class _GuideHomeState extends State<GuideHome> {
     if (mounted && value != null) setState(() => _apiUrl = value);
   }
 
+  // Decode the bundled destination JSON into city records, so starter guides do not depend on the server.
   Future<void> _load() async {
     try {
       final countries = jsonDecode(
@@ -140,6 +155,7 @@ class _GuideHomeState extends State<GuideHome> {
     }
   }
 
+  // Describe the visible widgets from the current state; Flutter can call this many times.
   @override
   Widget build(BuildContext context) {
     final filtered = _cities
@@ -159,7 +175,10 @@ class _GuideHomeState extends State<GuideHome> {
             icon: const Icon(Icons.settings_outlined),
           ),
           TextButton(
-            onPressed: () => setState(() => _bangla = !_bangla),
+            onPressed: () => setState(() {
+              _bangla = !_bangla;
+              AppLanguage.code = _bangla ? 'bn' : 'en';
+            }),
             child: Text(_bangla ? 'English' : 'বাংলা'),
           ),
         ],
@@ -275,6 +294,7 @@ class _GuideHomeState extends State<GuideHome> {
   }
 }
 
+// A city page receives the selected city, language, server address and starting tab from Home.
 class CityGuide extends StatefulWidget {
   const CityGuide({
     super.key,
@@ -297,15 +317,18 @@ class _CityGuideState extends State<CityGuide> {
   List<dynamic> _transit = [];
   bool _loading = false;
   String? _message;
+  // Each new load gets a number, so an older network response cannot overwrite a newer selection.
   int _request = 0;
   String t(String en, String bn) =>
       AppLanguage.text(en, bn, useBangla: widget.bangla);
+  // Flutter calls this once when the screen is created; start its initial loading here.
   @override
   void initState() {
     super.initState();
     _loadRules();
   }
 
+  // Perform a timed HTTP GET, reject unsuccessful responses and decode UTF-8 JSON into Dart data.
   Future<dynamic> _get(HttpClient client, Uri uri) async {
     final request =
         await client.getUrl(uri).timeout(const Duration(seconds: 12));
@@ -320,6 +343,7 @@ class _CityGuideState extends State<CityGuide> {
     );
   }
 
+  // Show the bundled city/language snapshot first, so available rules also work without an online update.
   Future<void> _loadOfflineRules() async {
     try {
       final data =
@@ -336,6 +360,7 @@ class _CityGuideState extends State<CityGuide> {
     } catch (_) {/* The preparation guide remains available. */}
   }
 
+  // Keep offline content visible, then ask the Java API for newer rules and transit notes for this city.
   Future<void> _loadRules() async {
     await _loadOfflineRules();
     if (!mounted) return;
@@ -370,12 +395,14 @@ class _CityGuideState extends State<CityGuide> {
               'উপরের প্রস্তুতির গাইড দেখো। এই শহরের বাড়তি online notes এখনো নেই।'));
         return;
       }
+      // The API returns one JSON object containing the city, its rules and its transit guides.
       final overview = await _get(
         client,
         base.resolve(
           'api/cities/${matches.single['cityId']}?language=${widget.bangla ? 'bn' : 'en'}',
         ),
       );
+      // Do not update a removed screen or apply results from an obsolete request.
       if (!mounted || requestId != _request) return;
       setState(() {
         _rules = overview['rules'] as List;
@@ -400,6 +427,7 @@ class _CityGuideState extends State<CityGuide> {
     }
   }
 
+  // Reuse the same card layout for lists of practical travel advice.
   Widget section(String title, IconData icon, List<String> items) => Card(
         child: Padding(
           padding: const EdgeInsets.all(18),
@@ -428,6 +456,7 @@ class _CityGuideState extends State<CityGuide> {
           ),
         ),
       );
+  // Open a link only after a user action and show a message if the platform cannot launch it.
   Future<void> _openLink(String url) async {
     try {
       await ServerSettings.channel.invokeMethod<void>('openExternalUrl', url);
@@ -441,10 +470,12 @@ class _CityGuideState extends State<CityGuide> {
     }
   }
 
+  // Use a scrollable, padded page so long guides remain readable on smaller displays.
   Widget _page(List<Widget> children) => ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 30),
         children: children,
       );
+  // Describe the visible widgets from the current state; Flutter can call this many times.
   @override
   Widget build(BuildContext context) => DefaultTabController(
         length: 5,
@@ -700,6 +731,12 @@ class _CityGuideState extends State<CityGuide> {
                           ),
                         ],
                       ),
+                      for (final source in widget.city['sources'] as List? ?? const [])
+                        TextButton.icon(
+                          onPressed: () => _openLink(source['url'] as String),
+                          icon: const Icon(Icons.open_in_new),
+                          label: Text(source['label'] as String),
+                        ),
                       if (widget.city['directory'] == true)
                         Text(
                           t(
