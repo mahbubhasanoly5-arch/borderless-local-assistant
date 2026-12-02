@@ -9,11 +9,13 @@
   <meta name="description" content="Explore destination guides, local food, getting around and location-based directions around the world.">
   <title>Borderless Local — World Travel Guide</title>
   <!-- Load the stylesheet; its version query helps browsers fetch the updated design. -->
-  <link rel="stylesheet" href="styles.css?v=guide-096">
+  <link rel="stylesheet" href="styles.css?v=web-098">
+  <link rel="stylesheet" href="web-refresh.css?v=web-098">
+  <script src="trip-tools.js?v=web-098" defer></script>
   <!-- Load directory data before the main script; defer waits until the HTML has been parsed. -->
   <script src="cities500.js?v=local-guides-4" defer></script>
   <script src="guide-library.js?v=guide-096" defer></script>
-  <script src="script.js?v=guide-096" defer></script>
+  <script src="script.js?v=web-098" defer></script>
   <!-- Provide the app name/icons/display mode to browsers that support web-app installation. -->
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -32,7 +34,7 @@
       </a>
       <div class="header-tools">
         <span class="header-note" id="header-note">WORLD TRAVEL GUIDE</span>
-        <label class="language-wrap"><span id="language-label">ভাষা</span>
+        <label class="language-wrap"><span id="language-label">Language</span>
           <select id="language" aria-labelledby="language-label">
             <option value="bn">বাংলা</option><option value="en" selected>English</option>
             <option value="ja">日本語</option><option value="my">မြန်မာ</option>
@@ -63,17 +65,12 @@
       <div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun"></div><div class="art-pin"><span></span></div><div class="art-label label-top">WORLDWIDE</div><div class="art-label label-bottom">GO YOUR OWN WAY</div><div class="art-line"></div></div>
     </section>
 
-    <!-- The Android download link is separate from browser web-app installation. -->
-    <section class="android-download" aria-label="Download Android app">
-      <div><span class="eyebrow">TAKE THE GUIDE WITH YOU</span><h2>Borderless Local for Android</h2><p>Free preview app · Android only · about 154 MB. Download the APK, open it on your Android phone, then choose Install. This preview is not on Google Play; online photos, translation and Maps need internet.</p><p lang="bn">Android ফোনে APK download করে খুলে Install করো। iPhone-এ APK চলবে না। এটি পরীক্ষামূলক সংস্করণ।</p></div>
-      <a class="android-download-button" href="https://github.com/mahbubhasanoly5-arch/borderless-local-assistant/releases/download/v0.3.1-preview/Borderless-Local-0.3.1-debug.apk">Download Android App 0.3.1 ↓</a>
+    <p class="hero-photo-credit">Cappadocia, Türkiye · <a href="photo-credits.html">Photo credits</a></p>
+    <section class="web-explore" aria-label="Destination ideas">
+      <div><h2>A few places to start</h2><p>Choose a destination, then build your own travel notes.</p></div>
+      <div class="destination-shortcuts"><a href="?country=Japan&amp;city=Osaka#results">Osaka ↗</a><a href="?country=Japan&amp;city=Tokyo#results">Tokyo ↗</a><a href="?country=Singapore&amp;city=Singapore#results">Singapore ↗</a><a href="?country=France&amp;city=Paris#results">Paris ↗</a></div>
     </section>
-    <!-- The Android download link is separate from browser web-app installation. -->
-    <section class="android-download" aria-label="Use on iPhone">
-      <div><span class="eyebrow">YOUR IPHONE TRAVEL COMPANION</span><h2>Keep Borderless Local on your iPhone</h2><p>Open this website in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add. Your guide opens from its own icon. Internet is required.</p><p lang="bn">Safari-তে খোলো → Share → Add to Home Screen → Add। আলাদা icon থেকে guide খুলতে পারবে। Internet লাগবে।</p><p id="install-status" class="no-translate" role="status" aria-live="polite"></p><p id="install-help" class="no-translate" tabindex="-1" hidden></p></div>
-      <button class="android-download-button no-translate" id="install-app" type="button" aria-controls="install-help" aria-expanded="false">Add app to your device</button>
-    </section>
-    <section class="search-panel picker" aria-label="Choose a destination">
+    <section class="search-panel picker" id="destination-picker" aria-label="Choose a destination">
       <div class="panel-heading"><span class="panel-number">01</span><div><span class="eyebrow" id="select-kicker">PICK A DESTINATION</span><h2 id="country-label">Where would you like to go?</h2></div></div>
       <div class="destination-row">
         <div class="country-field-wrap">
@@ -94,14 +91,16 @@
     </section>
 
     <section id="results" class="results" hidden>
-      <div class="result-heading"><div><span class="eyebrow" id="guide-kicker">DESTINATION GUIDE</span><h2 id="destination-title"></h2><p id="destination-subtitle"></p></div><span class="result-index">TRAVEL NOTES <span>↘</span></span></div>
+      <div class="result-heading"><div><span class="eyebrow" id="guide-kicker">DESTINATION GUIDE</span><h2 id="destination-title"></h2><p id="destination-subtitle"></p></div><div class="result-actions"><span class="result-index">TRAVEL NOTES ↘</span><button type="button" id="save-guide" class="save-guide">+ Save this guide</button></div></div>
+      <p class="trip-save-status" id="trip-save-status" role="status" aria-live="polite"></p>
+      <nav class="guide-jump" aria-label="Guide sections"><a href="#web-places" data-en="Places" data-bn="দর্শনীয় স্থান">Places</a><a href="#web-food" data-en="Food" data-bn="খাবার">Food</a><a href="#web-transport" data-en="Transport" data-bn="যাতায়াত">Transport</a><a href="#web-local" data-en="Local guide" data-bn="স্থানীয় গাইড">Local guide</a><a href="#web-rules" data-en="Rules" data-bn="নিয়ম">Rules</a><a href="#web-students" data-en="Students" data-bn="শিক্ষার্থী">Students</a></nav>
       <div class="travel-grid">
-        <article class="info-card places-card"><div class="card-title"><span class="card-icon">✳</span><div><span class="eyebrow" id="places-kicker">SEE & DO</span><h3 id="places-title">Places to explore</h3></div></div><div id="places-list" class="entry-list"></div></article>
-        <article class="info-card food-card"><div class="card-title"><span class="card-icon">⌁</span><div><span class="eyebrow" id="food-kicker">LOCAL FLAVOURS</span><h3 id="food-title">Local foods</h3></div></div><div id="food-list" class="entry-list"></div></article>
-        <article class="info-card transit-card"><div class="card-title"><span class="card-icon transit-icon">↗</span><div><span class="eyebrow" id="transit-kicker">GETTING AROUND</span><h3 id="transit-title">Getting around</h3></div></div><div id="transit-list" class="entry-list"></div></article>
-        <article class="info-card no-translate"><div class="card-title"><span class="card-icon">⌖</span><div><span class="eyebrow">EVERYDAY LOCAL GUIDE</span><h3>Local guide · স্থানীয় গাইড</h3></div></div><div id="local-guide-list" class="entry-list"></div></article>
-        <article class="info-card no-translate"><div class="card-title"><span class="card-icon">§</span><div><span class="eyebrow">RULES & REGULATIONS</span><h3>Rules · নিয়ম ও আচরণ</h3></div></div><div id="local-rules-list" class="entry-list"></div></article>
-        <article class="info-card no-translate"><div class="card-title"><span class="card-icon">↳</span><div><span class="eyebrow">STUDYING ABROAD</span><h3>Student guide · শিক্ষার্থী গাইড</h3></div></div><div id="student-guide-list" class="entry-list"></div></article>
+        <article class="info-card places-card" id="web-places"><div class="card-title"><span class="card-icon">✳</span><div><span class="eyebrow" id="places-kicker">SEE & DO</span><h3 id="places-title">Places to explore</h3></div></div><div id="places-list" class="entry-list"></div></article>
+        <article class="info-card food-card" id="web-food"><div class="card-title"><span class="card-icon">⌁</span><div><span class="eyebrow" id="food-kicker">LOCAL FLAVOURS</span><h3 id="food-title">Local foods</h3></div></div><div id="food-list" class="entry-list"></div></article>
+        <article class="info-card transit-card" id="web-transport"><div class="card-title"><span class="card-icon transit-icon">↗</span><div><span class="eyebrow" id="transit-kicker">GETTING AROUND</span><h3 id="transit-title">Getting around</h3></div></div><div id="transit-list" class="entry-list"></div><div id="transport-sources" class="transport-sources"></div></article>
+        <article class="info-card no-translate" id="web-local"><div class="card-title"><span class="card-icon">⌖</span><div><span class="eyebrow">EVERYDAY LOCAL GUIDE</span><h3>Local guide · স্থানীয় গাইড</h3></div></div><div id="local-guide-list" class="entry-list"></div></article>
+        <article class="info-card no-translate" id="web-rules"><div class="card-title"><span class="card-icon">§</span><div><span class="eyebrow">RULES & REGULATIONS</span><h3>Rules · নিয়ম ও আচরণ</h3></div></div><div id="local-rules-list" class="entry-list"></div></article>
+        <article class="info-card no-translate" id="web-students"><div class="card-title"><span class="card-icon">↳</span><div><span class="eyebrow">STUDYING ABROAD</span><h3>Student guide · শিক্ষার্থী গাইড</h3></div></div><div id="student-guide-list" class="entry-list"></div></article>
         <article class="info-card database-guide-card no-translate" id="database-guide-card" hidden>
           <div class="card-title"><span class="card-icon">↳</span><div><span class="eyebrow">LOCAL DATABASE</span><h3>Saved rules & transit notes</h3></div></div>
           <div class="database-guide-columns">
@@ -113,6 +112,19 @@
       <p class="accuracy-note" id="accuracy-note">This is starter trip-planning information. Transit, opening hours, tickets, visa and safety rules can change. Check official local or transport sources before travelling.</p>
     </section>
     <section class="coverage-note"><span class="eyebrow">GROWING WORLD GUIDE</span><p id="coverage-copy">A starter guide to selected popular countries. This is not a complete world directory or a live route planner.</p></section>
+    <section id="saved-guides" class="saved-guides no-translate" aria-labelledby="saved-heading"><h2 id="saved-heading">Your saved destinations</h2><p id="saved-note"></p><div id="saved-destinations" class="saved-destinations"></div></section>
+    <div class="device-options">
+    <!-- The Android download link is separate from browser web-app installation. -->
+    <section class="android-download" aria-label="Download Android app">
+      <div><span class="eyebrow">TAKE THE GUIDE WITH YOU</span><h2>Borderless Local for Android</h2><p>Free preview app · Android only · about 154 MB. Download the APK, open it on your Android phone, then choose Install. This preview is not on Google Play; online photos, translation and Maps need internet.</p><p lang="bn">Android ফোনে APK download করে খুলে Install করো। iPhone-এ APK চলবে না। এটি পরীক্ষামূলক সংস্করণ।</p></div>
+      <a class="android-download-button" href="https://github.com/mahbubhasanoly5-arch/borderless-local-assistant/releases/download/v0.3.1-preview/Borderless-Local-0.3.1-debug.apk">Download Android App 0.3.1 ↓</a>
+    </section>
+    <!-- The Android download link is separate from browser web-app installation. -->
+    <section class="android-download" aria-label="Use on iPhone">
+      <div><span class="eyebrow">BROWSER &amp; WINDOWS</span><h2>Use the guide your way</h2><p>Open this website in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown, then tap Add. Your guide opens from its own icon. Internet is required.</p><p lang="bn">Safari-তে খোলো → Share → Add to Home Screen → Add। আলাদা icon থেকে guide খুলতে পারবে। Internet লাগবে।</p><p><a href="https://apps.microsoft.com/detail/9NH6FJTLX6CG" target="_blank" rel="noopener">Get the Windows app from Microsoft Store ↗</a></p><p id="install-status" class="no-translate" role="status" aria-live="polite"></p><p id="install-help" class="no-translate" tabindex="-1" hidden></p></div>
+      <button class="android-download-button no-translate" id="install-app" type="button" aria-controls="install-help" aria-expanded="false">Add app to your device</button>
+    </section>
+    </div>
     <footer><span class="footer-brand">B/L</span><span id="footer-copy">Plan your trip and verify details before you travel</span><span class="footer-line"></span><span>WORLD · CITY · CULTURE</span><a class="geo-credit" href="https://www.geonames.org/" target="_blank" rel="noopener">City data: GeoNames CC BY 4.0</a></footer>
     <p style="text-align:center;font-size:12px"><a href="photo-credits.html">Travel photo credits</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:mahbubhasanoly@gmail.com">Support</a></p>
   </main>

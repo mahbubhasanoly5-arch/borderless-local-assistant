@@ -830,6 +830,7 @@ function renderDestination(){
  else renderDirectoryLinks('transit-list',[{title:'Public transport and routes',query:'public transport and transit routes'}],c.name+', '+d.country);
  renderPublicLocalGuide(d,c);
  window.renderEnhancedGuides?.(d,c);
+ window.renderWebTripTools?.(d,c);
  renderDatabaseGuide(c.name);
  if(d.country==='Myanmar'){
   const warning=document.createElement('div');warning.className='entry directory-entry';
