@@ -25,5 +25,14 @@
     "license": "CC BY-SA 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "source": "https://commons.wikimedia.org/wiki/File:Al_Deir_Petra.JPG"
+  },
+  {
+    "place": "Eiffel Tower",
+    "country": "France",
+    "asset": "assets/travel/paris.jpg",
+    "author": "Nitot",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "source": "https://commons.wikimedia.org/wiki/File:Eiffel_tower_at_dawn_horizontal.jpg"
   }
 ]

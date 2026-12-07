@@ -1,6 +1,8 @@
+// Small on-device dictionary for interface labels; guide articles are not automatically translated here.
 /// Local interface translations. Guide content keeps its original language.
 class AppLanguage {
-  static String code = 'bn';
+  // Keep the current interface language code here so screens use the same selection.
+  static String code = 'en';
   static const names = {'bn':'বাংলা', 'en':'English', 'ja':'日本語', 'hi':'हिन्दी', 'es':'Español', 'fr':'Français', 'ar':'العربية', 'my':'မြန်မာ'};
   static const _codes = ['ja','hi','es','fr','ar','my'];
   static const _labels = <String, List<String>>{
@@ -42,6 +44,7 @@ class AppLanguage {
     'Full world city directory':['世界の都市一覧','दुनिया के शहरों की सूची','Directorio mundial de ciudades','Répertoire mondial des villes','دليل مدن العالم','ကမ္ဘာ့မြို့စာရင်း'],
     'Interface language only. Guide content may be in English.':['画面の言語のみ変更します。ガイド本文は英語の場合があります。','केवल इंटरफ़ेस की भाषा बदलती है। गाइड अंग्रेज़ी में हो सकता है।','Solo cambia el idioma de la interfaz. Las guías pueden estar en inglés.',"Seule l’interface change de langue. Les guides peuvent être en anglais.",'تتغير لغة الواجهة فقط. قد يكون محتوى الدليل بالإنجليزية.','မျက်နှာပြင်ဘာသာစကားသာပြောင်းပါမည်။ လမ်းညွှန်အကြောင်းအရာသည် အင်္ဂလိပ်လိုဖြစ်နိုင်သည်။'],
   };
+  // Return the selected translated label when available; otherwise use English instead of leaving a blank label.
   static String text(String english, String bangla, {bool? useBangla}) {
     if (code == 'bn') return useBangla == false ? english : bangla;
     final index = _codes.indexOf(code);

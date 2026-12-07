@@ -1,9 +1,11 @@
+// Native detail screen for a discovered place, including article summary and explicit Maps actions.
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'app_language.dart';
 import 'city_visuals.dart';
 import 'server_settings.dart';
+import 'account.dart';
 
 class PlaceDetails extends StatefulWidget {
   const PlaceDetails(
@@ -25,18 +27,21 @@ class _PlaceDetailsState extends State<PlaceDetails> {
   HttpClient? _client;
   String t(String en, String bn) =>
       AppLanguage.text(en, bn, useBangla: widget.bangla);
+  // Flutter calls this once when the screen is created; start its initial loading here.
   @override
   void initState() {
     super.initState();
     _load();
   }
 
+  // Release controllers, timers or requests when this screen leaves the widget tree.
   @override
   void dispose() {
     _client?.close(force: true);
     super.dispose();
   }
 
+  // Fetch the selected article summary and retain a readable error state if the network request fails.
   Future<void> _load() async {
     _client?.close(force: true);
     final client = HttpClient()
@@ -51,8 +56,8 @@ class _PlaceDetailsState extends State<PlaceDetails> {
           .getUrl(Uri.https(
               'en.wikipedia.org', '/api/rest_v1/page/summary/${widget.name}'))
           .timeout(const Duration(seconds: 12));
-      call.headers.set(HttpHeaders.userAgentHeader,
-          'BorderlessLocal/0.9 (travel guide)');
+      call.headers.set(
+          HttpHeaders.userAgentHeader, 'BorderlessLocal/0.9 (travel guide)');
       final response = await call.close().timeout(const Duration(seconds: 12));
       if (response.statusCode != 200) throw const HttpException('No summary');
       final data = jsonDecode(await response
@@ -72,6 +77,7 @@ class _PlaceDetailsState extends State<PlaceDetails> {
     }
   }
 
+  // Build a Maps search or directions URL; external navigation happens only when the user chooses it.
   Future<void> _maps(bool directions) async {
     final query = Uri.encodeComponent(
         '${widget.name}, ${widget.city}, ${widget.country}');
@@ -87,9 +93,14 @@ class _PlaceDetailsState extends State<PlaceDetails> {
     }
   }
 
+  // Describe the visible widgets from the current state; Flutter can call this many times.
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(
+            actions: [
+              PlaceBookmarkButton(
+                  name: widget.name, city: widget.city, country: widget.country)
+            ],
             title: Text(t('Places', 'দর্শনীয় স্থান'),
                 style: const TextStyle(fontSize: 17))),
         bottomNavigationBar: SafeArea(

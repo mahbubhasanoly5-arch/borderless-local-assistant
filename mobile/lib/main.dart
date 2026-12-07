@@ -17,6 +17,8 @@ import 'native_home.dart';
 import 'city_visuals.dart';
 import 'native_discovery.dart';
 import 'place_details.dart';
+import 'travel_scenery.dart';
+import 'account.dart';
 
 // Dart starts here. runApp attaches our root widget to the Flutter engine.
 void main() => runApp(const BorderlessApp());
@@ -44,14 +46,14 @@ class BorderlessApp extends StatelessWidget {
             surfaceTintColor: Colors.transparent,
           ),
           navigationBarTheme: const NavigationBarThemeData(
-            backgroundColor: Color(0xffb8732c),
-            indicatorColor: Color(0xffffd084),
+            backgroundColor: Color(0xfffffaf1),
+            indicatorColor: Color(0xffeed8b5),
             labelTextStyle: WidgetStatePropertyAll(TextStyle(
-                color: Color(0xffffefdc),
+                color: Color(0xff593018),
                 fontSize: 11,
                 fontWeight: FontWeight.w600)),
             iconTheme:
-                WidgetStatePropertyAll(IconThemeData(color: Color(0xffffe5bc))),
+                WidgetStatePropertyAll(IconThemeData(color: Color(0xff593018))),
           ),
           filledButtonTheme: FilledButtonThemeData(
             style: FilledButton.styleFrom(
@@ -473,7 +475,24 @@ class _CityGuideState extends State<CityGuide> {
   // Use a scrollable, padded page so long guides remain readable on smaller displays.
   Widget _page(List<Widget> children) => ListView(
         padding: const EdgeInsets.fromLTRB(16, 20, 16, 30),
-        children: children,
+        // Keep the page itself transparent. Only content has a reading surface,
+        // leaving the country's photograph visible around and between cards.
+        children: [
+          for (final child in children)
+            if (child is SizedBox)
+              child
+            else
+              Container(
+                margin: const EdgeInsets.only(bottom: 6),
+                padding:
+                    child is Text ? const EdgeInsets.all(12) : EdgeInsets.zero,
+                decoration: BoxDecoration(
+                    color: const Color(0xf5fffaf1),
+                    borderRadius: BorderRadius.circular(20)),
+                clipBehavior: Clip.antiAlias,
+                child: child,
+              ),
+        ],
       );
   // Describe the visible widgets from the current state; Flutter can call this many times.
   @override
@@ -482,6 +501,7 @@ class _CityGuideState extends State<CityGuide> {
         initialIndex: widget.initialSection.clamp(0, 4).toInt(),
         child: Scaffold(
           appBar: AppBar(
+            backgroundColor: const Color(0xf5fffaf1),
             title: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -522,279 +542,302 @@ class _CityGuideState extends State<CityGuide> {
               ],
             ),
           ),
-          body: SafeArea(
-            child: Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 760),
-                child: TabBarView(
-                  children: [
-                    _page([
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(24),
-                        child: CityPhoto(
-                          city: widget.city['name'] as String,
-                          contextName: widget.city['country'] as String,
-                          height: 220,
-                          overlay: Positioned(
-                            left: 18,
-                            right: 18,
-                            bottom: 18,
-                            child: Text(
-                              '${widget.city['name']} · ${widget.city['country']}',
-                              style: const TextStyle(
-                                color: Colors.white,
-                                fontSize: 24,
-                                fontWeight: FontWeight.w800,
+          body: TravelScenery(
+              country: widget.city['country'] as String,
+              child: SafeArea(
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 760),
+                    child: TabBarView(
+                      children: [
+                        _page([
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(24),
+                            child: CityPhoto(
+                              city: widget.city['name'] as String,
+                              contextName: widget.city['country'] as String,
+                              height: 220,
+                              overlay: Positioned(
+                                left: 18,
+                                right: 18,
+                                bottom: 18,
+                                child: Text(
+                                  '${widget.city['name']} · ${widget.city['country']}',
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 24,
+                                    fontWeight: FontWeight.w800,
+                                  ),
+                                ),
                               ),
                             ),
                           ),
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                      FilledButton.tonalIcon(
-                          onPressed: () => Navigator.of(context).push(
-                              MaterialPageRoute<void>(
-                                  builder: (_) => PracticalGuidePage(
-                                      topic: GuideTopic.local,
-                                      country: widget.city['country'] as String,
-                                      city: widget.city['name'] as String))),
-                          icon: const Icon(Icons.explore_outlined),
-                          label: Text(t('Local guide', 'স্থানীয় গাইড'))),
-                      const SizedBox(height: 16),
-                      Text(
-                        t('Places to explore', 'দর্শনীয় স্থান'),
-                        style: Theme.of(context).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: 12),
-                      if (widget.city['directory'] == true)
-                        section(
-                          t('Directory city', 'City directory'),
-                          Icons.info_outline,
-                          [
-                            t(
-                              'This city comes from GeoNames. Online place information appears below; it is article discovery, not a verified recommendation or live listing.',
-                              'এই city GeoNames থেকে এসেছে। নিচে app-এর ভেতরেই online জায়গার তথ্য দেখাবে; এগুলো article-এর ফল, যাচাই করা recommendation বা live listing নয়।',
+                          const SizedBox(height: 16),
+                          FilledButton.tonalIcon(
+                              onPressed: () => Navigator.of(context).push(
+                                  MaterialPageRoute<void>(
+                                      builder: (_) => PracticalGuidePage(
+                                          topic: GuideTopic.local,
+                                          country:
+                                              widget.city['country'] as String,
+                                          city:
+                                              widget.city['name'] as String))),
+                              icon: const Icon(Icons.explore_outlined),
+                              label: Text(t('Local guide', 'স্থানীয় গাইড'))),
+                          const SizedBox(height: 16),
+                          Text(
+                            t('Places to explore', 'দর্শনীয় স্থান'),
+                            style: Theme.of(context).textTheme.titleLarge,
+                          ),
+                          const SizedBox(height: 12),
+                          if (widget.city['directory'] == true)
+                            section(
+                              t('Directory city', 'City directory'),
+                              Icons.info_outline,
+                              [
+                                t(
+                                  'This city comes from GeoNames. Online place information appears below; it is article discovery, not a verified recommendation or live listing.',
+                                  'এই city GeoNames থেকে এসেছে। নিচে app-এর ভেতরেই online জায়গার তথ্য দেখাবে; এগুলো article-এর ফল, যাচাই করা recommendation বা live listing নয়।',
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
-                      for (final sight
-                          in List<String>.from(widget.city['sights']))
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: Card(
-                            margin: EdgeInsets.zero,
-                            clipBehavior: Clip.antiAlias,
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(24),
-                            ),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              children: [
-                                CityPhoto(
-                                  city: sight,
-                                  contextName:
-                                      '${widget.city['name']}, ${widget.city['country']}',
-                                  height: 218,
-                                  overlay: Positioned(
-                                    left: 18,
-                                    right: 18,
-                                    bottom: 18,
-                                    child: Text(
-                                      sight,
-                                      style: const TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 22,
-                                        fontWeight: FontWeight.w800,
+                          for (final sight
+                              in List<String>.from(widget.city['sights']))
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: Card(
+                                margin: EdgeInsets.zero,
+                                clipBehavior: Clip.antiAlias,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(24),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    CityPhoto(
+                                      city: sight,
+                                      contextName:
+                                          '${widget.city['name']}, ${widget.city['country']}',
+                                      height: 218,
+                                      overlay: Positioned(
+                                        left: 18,
+                                        right: 18,
+                                        bottom: 18,
+                                        child: Text(
+                                          sight,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 22,
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.fromLTRB(
-                                    12,
-                                    10,
-                                    12,
-                                    12,
-                                  ),
-                                  child: Wrap(
-                                    spacing: 8,
-                                    runSpacing: 4,
-                                    children: [
-                                      TextButton.icon(
-                                        onPressed: () =>
-                                            Navigator.of(context).push(
-                                          MaterialPageRoute<void>(
-                                            builder: (_) => PlaceDetails(
+                                    Padding(
+                                      padding: const EdgeInsets.fromLTRB(
+                                        12,
+                                        10,
+                                        12,
+                                        12,
+                                      ),
+                                      child: Wrap(
+                                        spacing: 8,
+                                        runSpacing: 4,
+                                        children: [
+                                          PlaceBookmarkButton(
                                               name: sight,
                                               city:
                                                   widget.city['name'] as String,
                                               country: widget.city['country']
-                                                  as String,
-                                              bangla: widget.bangla,
+                                                  as String),
+                                          TextButton.icon(
+                                            onPressed: () =>
+                                                Navigator.of(context).push(
+                                              MaterialPageRoute<void>(
+                                                builder: (_) => PlaceDetails(
+                                                  name: sight,
+                                                  city: widget.city['name']
+                                                      as String,
+                                                  country:
+                                                      widget.city['country']
+                                                          as String,
+                                                  bangla: widget.bangla,
+                                                ),
+                                              ),
                                             ),
+                                            icon:
+                                                const Icon(Icons.info_outline),
+                                            label:
+                                                Text(t('Details', 'বিস্তারিত')),
                                           ),
-                                        ),
-                                        icon: const Icon(Icons.info_outline),
-                                        label: Text(t('Details', 'বিস্তারিত')),
+                                          FilledButton.tonalIcon(
+                                            onPressed: () => _openLink(
+                                              'https://www.google.com/maps/dir/?api=1&destination=${Uri.encodeComponent('$sight, ${widget.city['name']}, ${widget.city['country']}')}',
+                                            ),
+                                            icon: const Icon(
+                                                Icons.near_me_outlined),
+                                            label: Text(
+                                                t('Directions', 'পথ দেখো')),
+                                          ),
+                                        ],
                                       ),
-                                      FilledButton.tonalIcon(
-                                        onPressed: () => _openLink(
-                                          'https://www.google.com/maps/dir/?api=1&destination=${Uri.encodeComponent('$sight, ${widget.city['name']}, ${widget.city['country']}')}',
-                                        ),
-                                        icon:
-                                            const Icon(Icons.near_me_outlined),
-                                        label: Text(t('Directions', 'পথ দেখো')),
-                                      ),
-                                    ],
-                                  ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          NativeDiscovery(
+                            city: widget.city['name'] as String,
+                            country: widget.city['country'] as String,
+                            bangla: widget.bangla,
+                          ),
+                          Text(
+                            t(
+                              'Curated suggestions. Check current hours before visiting.',
+                              'বাছাই করা পরামর্শ। যাওয়ার আগে বর্তমান সময়সূচি যাচাই করো।',
+                            ),
+                          ),
+                        ]),
+                        _page([
+                          if (List<String>.from(widget.city['foods'])
+                              .isNotEmpty)
+                            section(
+                              t('Local food', 'স্থানীয় খাবার'),
+                              Icons.restaurant_outlined,
+                              List<String>.from(widget.city['foods']),
+                            )
+                          else
+                            section(
+                              t('Find local food', 'স্থানীয় খাবার খুঁজো'),
+                              Icons.restaurant_outlined,
+                              [
+                                t(
+                                  'A curated food guide is not available for this directory city. Find restaurants, menus and current listings on Maps.',
+                                  'এই directory city-র বাছাই করা food guide নেই। Maps-এ restaurant, menu ও বর্তমান listing খুঁজো।',
                                 ),
                               ],
                             ),
+                          NativeDiscovery(
+                            city: widget.city['name'] as String,
+                            country: widget.city['country'] as String,
+                            bangla: widget.bangla,
+                            food: true,
                           ),
-                        ),
-                      NativeDiscovery(
-                        city: widget.city['name'] as String,
-                        country: widget.city['country'] as String,
-                        bangla: widget.bangla,
-                      ),
-                      Text(
-                        t(
-                          'Curated suggestions. Check current hours before visiting.',
-                          'বাছাই করা পরামর্শ। যাওয়ার আগে বর্তমান সময়সূচি যাচাই করো।',
-                        ),
-                      ),
-                    ]),
-                    _page([
-                      if (List<String>.from(widget.city['foods']).isNotEmpty)
-                        section(
-                          t('Local food', 'স্থানীয় খাবার'),
-                          Icons.restaurant_outlined,
-                          List<String>.from(widget.city['foods']),
-                        )
-                      else
-                        section(
-                          t('Find local food', 'স্থানীয় খাবার খুঁজো'),
-                          Icons.restaurant_outlined,
-                          [
-                            t(
-                              'A curated food guide is not available for this directory city. Find restaurants, menus and current listings on Maps.',
-                              'এই directory city-র বাছাই করা food guide নেই। Maps-এ restaurant, menu ও বর্তমান listing খুঁজো।',
-                            ),
-                          ],
-                        ),
-                      NativeDiscovery(
-                        city: widget.city['name'] as String,
-                        country: widget.city['country'] as String,
-                        bangla: widget.bangla,
-                        food: true,
-                      ),
-                      for (final food
-                          in List<String>.from(widget.city['foods']))
-                        Card(
-                          clipBehavior: Clip.antiAlias,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              CityPhoto(
-                                city: food,
-                                contextName: widget.city['country'] as String,
-                                height: 180,
-                              ),
-                              ListTile(
-                                title: Text(food),
-                                trailing: const Icon(Icons.chevron_right),
-                                subtitle: Text(t('Details', 'বিস্তারিত')),
-                                onTap: () => Navigator.of(context).push(
-                                  MaterialPageRoute<void>(
-                                    builder: (_) => PlaceDetails(
-                                      name: food,
-                                      city: widget.city['name'] as String,
-                                      country: widget.city['country'] as String,
-                                      bangla: widget.bangla,
+                          for (final food
+                              in List<String>.from(widget.city['foods']))
+                            Card(
+                              clipBehavior: Clip.antiAlias,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  CityPhoto(
+                                    city: food,
+                                    contextName:
+                                        widget.city['country'] as String,
+                                    height: 180,
+                                  ),
+                                  ListTile(
+                                    title: Text(food),
+                                    trailing: const Icon(Icons.chevron_right),
+                                    subtitle: Text(t('Details', 'বিস্তারিত')),
+                                    onTap: () => Navigator.of(context).push(
+                                      MaterialPageRoute<void>(
+                                        builder: (_) => PlaceDetails(
+                                          name: food,
+                                          city: widget.city['name'] as String,
+                                          country:
+                                              widget.city['country'] as String,
+                                          bangla: widget.bangla,
+                                        ),
+                                      ),
                                     ),
                                   ),
-                                ),
+                                ],
+                              ),
+                            ),
+                        ]),
+                        _page([
+                          section(
+                            t('Getting around', 'যাতায়াত'),
+                            Icons.train_outlined,
+                            [
+                              ...List<String>.from(widget.city['transit']),
+                              ..._transit.map(
+                                (g) =>
+                                    '${g['transportType']}: ${g['instructions']}',
                               ),
                             ],
                           ),
-                        ),
-                    ]),
-                    _page([
-                      section(
-                        t('Getting around', 'যাতায়াত'),
-                        Icons.train_outlined,
-                        [
-                          ...List<String>.from(widget.city['transit']),
-                          ..._transit.map(
-                            (g) =>
-                                '${g['transportType']}: ${g['instructions']}',
+                          for (final source
+                              in widget.city['sources'] as List? ?? const [])
+                            TextButton.icon(
+                              onPressed: () =>
+                                  _openLink(source['url'] as String),
+                              icon: const Icon(Icons.open_in_new),
+                              label: Text(source['label'] as String),
+                            ),
+                          if (widget.city['directory'] == true)
+                            Text(
+                              t(
+                                'Check the local operator for routes, fares and last services. This directory entry does not contain verified transit instructions.',
+                                'Route, fare ও শেষ service স্থানীয় operator-এর কাছে যাচাই করো। এই directory entry-তে যাচাই করা transit instruction নেই।',
+                              ),
+                            ),
+                          TextButton.icon(
+                            onPressed: () => _openLink(
+                              'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent('public transport in ${widget.city['name']}, ${widget.city['country']}')}',
+                            ),
+                            icon: const Icon(Icons.map_outlined),
+                            label: Text(
+                              t('Explore transport on Maps',
+                                  'Maps-এ যাতায়াত দেখো'),
+                            ),
                           ),
-                        ],
-                      ),
-                      for (final source in widget.city['sources'] as List? ?? const [])
-                        TextButton.icon(
-                          onPressed: () => _openLink(source['url'] as String),
-                          icon: const Icon(Icons.open_in_new),
-                          label: Text(source['label'] as String),
-                        ),
-                      if (widget.city['directory'] == true)
-                        Text(
-                          t(
-                            'Check the local operator for routes, fares and last services. This directory entry does not contain verified transit instructions.',
-                            'Route, fare ও শেষ service স্থানীয় operator-এর কাছে যাচাই করো। এই directory entry-তে যাচাই করা transit instruction নেই।',
-                          ),
-                        ),
-                      TextButton.icon(
-                        onPressed: () => _openLink(
-                          'https://www.google.com/maps/search/?api=1&query=${Uri.encodeComponent('public transport in ${widget.city['name']}, ${widget.city['country']}')}',
-                        ),
-                        icon: const Icon(Icons.map_outlined),
-                        label: Text(
-                          t('Explore transport on Maps', 'Maps-এ যাতায়াত দেখো'),
-                        ),
-                      ),
-                    ]),
-                    _page([
-                      if (_rules.isNotEmpty)
-                        section(
-                          t('Local city notes', 'শহরের স্থানীয় নিয়ম'),
-                          Icons.storage_outlined,
-                          _rules
-                              .map((r) => '${r['title']}\n${r['description']}')
-                              .toList(),
-                        ),
-                      PracticalGuides(
-                          topic: GuideTopic.rules,
-                          country: widget.city['country'] as String,
-                          city: widget.city['name'] as String),
-                      if (_loading)
-                        const Padding(
-                          padding: EdgeInsets.all(16),
-                          child: Center(child: CircularProgressIndicator()),
-                        ),
-                      if (_message != null)
-                        Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: Text(_message!),
-                        ),
-                      if (_api.isNotEmpty && !_loading)
-                        TextButton.icon(
-                          onPressed: _loadRules,
-                          icon: const Icon(Icons.refresh),
-                          label: Text(t('Refresh rules', 'নিয়ম আবার লোড করো')),
-                        ),
-                    ]),
-                    _page([
-                      PracticalGuides(
-                          topic: GuideTopic.students,
-                          country: widget.city['country'] as String,
-                          city: widget.city['name'] as String),
-                    ]),
-                  ],
+                        ]),
+                        _page([
+                          if (_rules.isNotEmpty)
+                            section(
+                              t('Local city notes', 'শহরের স্থানীয় নিয়ম'),
+                              Icons.storage_outlined,
+                              _rules
+                                  .map((r) =>
+                                      '${r['title']}\n${r['description']}')
+                                  .toList(),
+                            ),
+                          PracticalGuides(
+                              topic: GuideTopic.rules,
+                              country: widget.city['country'] as String,
+                              city: widget.city['name'] as String),
+                          if (_loading)
+                            const Padding(
+                              padding: EdgeInsets.all(16),
+                              child: Center(child: CircularProgressIndicator()),
+                            ),
+                          if (_message != null)
+                            Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: Text(_message!),
+                            ),
+                          if (_api.isNotEmpty && !_loading)
+                            TextButton.icon(
+                              onPressed: _loadRules,
+                              icon: const Icon(Icons.refresh),
+                              label:
+                                  Text(t('Refresh rules', 'নিয়ম আবার লোড করো')),
+                            ),
+                        ]),
+                        _page([
+                          PracticalGuides(
+                              topic: GuideTopic.students,
+                              country: widget.city['country'] as String,
+                              city: widget.city['name'] as String),
+                        ]),
+                      ],
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          ),
+              )),
         ),
       );
 }

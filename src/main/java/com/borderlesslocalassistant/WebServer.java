@@ -1,3 +1,5 @@
+// HTTP backend: serves the website, read-only city JSON, translation requests and crawler files.
+// Request handlers call the service layer; only repositories directly query the database.
 package com.borderlesslocalassistant;
 
 import com.borderlesslocalassistant.model.City;
@@ -49,11 +51,13 @@ public final class WebServer {
     private WebServer() {
     }
 
+    // Start the built-in Java HTTP server and map URL paths to handlers; a worker pool handles concurrent requests.
     public static void main(String[] args) throws IOException {
         // Bind to all interfaces so a cloud platform's reverse proxy can reach the app.
         HttpServer server = HttpServer.create(new InetSocketAddress(PORT), 0);
         server.createContext("/health", WebServer::handleHealth);
         server.createContext("/api/cities", WebServer::handleCities);
+        server.createContext("/api/account", new AccountApi());
         server.createContext("/api/translate", WebServer::handleTranslate);
         server.createContext("/", WebServer::handleStatic);
         server.setExecutor(Executors.newFixedThreadPool(8));
@@ -62,6 +66,7 @@ public final class WebServer {
         System.out.println("Press Ctrl+C to stop.");
     }
 
+    // Return a small health response for hosting checks without requiring a database query.
     private static void handleHealth(HttpExchange exchange) throws IOException {
         try {
             if (!"/health".equals(exchange.getRequestURI().getPath())) {
@@ -84,6 +89,7 @@ public final class WebServer {
         }
     }
 
+    // Accept bounded same-origin POST requests, validate target/text limits and translate them with a small worker pool.
     private static void handleTranslate(HttpExchange exchange) throws IOException {
         if (!"POST".equals(exchange.getRequestMethod())) {
             sendJson(exchange, 405, "{\"error\":\"Only POST is supported.\"}");
@@ -148,6 +154,7 @@ public final class WebServer {
         }
     }
 
+    // Translate long text in smaller chunks, then join the translated results in the original order.
     private static String translateFree(String text, String target) throws IOException, InterruptedException {
         List<String> chunks = splitTranslationText(text, 450);
         List<String> translated = new ArrayList<>();
@@ -155,6 +162,7 @@ public final class WebServer {
         return String.join(" ", translated);
     }
 
+    // Split by UTF-8 byte size to respect the translation provider limit, including non-ASCII text.
     private static List<String> splitTranslationText(String text, int maxBytes) {
         List<String> chunks = new ArrayList<>();
         String remaining = text.trim();
@@ -179,6 +187,7 @@ public final class WebServer {
         return chunks;
     }
 
+    // Send one public text chunk to MyMemory with timeouts and check the provider response.
     private static String translateFreeChunk(String text, String target) throws IOException, InterruptedException {
         String languageCode = "zh".equals(target) ? "zh-CN" : target;
         URI uri = URI.create("https://api.mymemory.translated.net/get?q="
@@ -199,6 +208,7 @@ public final class WebServer {
         return unescapeJson(matcher.group(1));
     }
 
+    // Decode form-urlencoded parameters, keeping repeated text fields as a list.
     private static Map<String, List<String>> parseForm(String body) {
         Map<String, List<String>> values = new java.util.HashMap<>();
         for (String pair : body.split("&")) {
@@ -211,11 +221,13 @@ public final class WebServer {
         return values;
     }
 
+    // Read the first value of a form parameter while handling a missing parameter safely.
     private static String firstValue(Map<String, List<String>> values, String name) {
         List<String> entries = values.get(name);
         return entries == null || entries.isEmpty() ? "" : entries.get(0);
     }
 
+    // Decode JSON string escapes returned by the translation response.
     private static String unescapeJson(String value) {
         StringBuilder decoded = new StringBuilder();
         for (int i = 0; i < value.length(); i++) {
@@ -234,6 +246,7 @@ public final class WebServer {
                 .replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'");
     }
 
+    // Route read-only city-list and city-detail requests, validating the ID and language before database access.
     private static void handleCities(HttpExchange exchange) throws IOException {
         if (!"GET".equals(exchange.getRequestMethod())) {
             sendJson(exchange, 405, "{\"error\":\"Only GET is supported.\"}");
@@ -283,6 +296,7 @@ public final class WebServer {
         }
     }
 
+    // Log a limited database diagnostic without printing credentials or the full connection string.
     private static void logDatabaseFailure(Exception exception) {
         if (exception instanceof SQLException sqlException) {
             System.err.printf("Database request failed (%s, SQLState=%s, code=%d).%n",
@@ -292,6 +306,7 @@ public final class WebServer {
         }
     }
 
+    // Decode URL query parameters such as language from the incoming HTTP request.
     private static Map<String, String> queryParameters(HttpExchange exchange) {
         String raw = exchange.getRequestURI().getRawQuery();
         if (raw == null || raw.isBlank()) return Map.of();
@@ -304,6 +319,7 @@ public final class WebServer {
                         (first, ignored) -> first));
     }
 
+    // Assemble the city, rules and transit arrays into the JSON object consumed by the clients.
     private static String overviewJson(CityOverview overview) {
         String rules = overview.rules().stream().map(WebServer::ruleJson)
                 .collect(java.util.stream.Collectors.joining(",", "[", "]"));
@@ -314,16 +330,19 @@ public final class WebServer {
                 + "},\"rules\":" + rules + ",\"transitGuides\":" + guides + "}";
     }
 
+    // Serialize a rule record using the shared JSON string-escaping helper.
     private static String ruleJson(EtiquetteRule rule) {
         return "{\"ruleId\":" + rule.ruleId() + ",\"category\":" + quote(rule.category())
                 + ",\"title\":" + quote(rule.title()) + ",\"description\":" + quote(rule.description()) + "}";
     }
 
+    // Serialize a transit record using the same response field names expected by the clients.
     private static String guideJson(TransitGuide guide) {
         return "{\"guideId\":" + guide.guideId() + ",\"transportType\":" + quote(guide.transportType())
                 + ",\"instructions\":" + quote(guide.instructions()) + "}";
     }
 
+    // Escape control characters, quotes and backslashes so Java strings become valid JSON string values.
     private static String quote(String value) {
         if (value == null) return "null";
         StringBuilder escaped = new StringBuilder("\"");
@@ -346,6 +365,7 @@ public final class WebServer {
         return escaped.append('"').toString();
     }
 
+    // Write a JSON response with status and encoding headers, then close the exchange.
     private static void sendJson(HttpExchange exchange, int status, String body) throws IOException {
         Headers headers = exchange.getResponseHeaders();
         headers.set("Content-Type", "application/json; charset=utf-8");
@@ -356,6 +376,7 @@ public final class WebServer {
         exchange.getResponseBody().write(bytes);
     }
 
+    // Serve bundled website assets and search-engine files; block traversal outside the web resource path.
     private static void handleStatic(HttpExchange exchange) throws IOException {
         if (!"GET".equals(exchange.getRequestMethod())) {
             exchange.sendResponseHeaders(405, -1);
@@ -415,6 +436,7 @@ public final class WebServer {
         }
     }
 
+    // Send generated text such as sitemap XML with its correct content type and byte length.
     private static void sendText(HttpExchange exchange, String contentType, String body) throws IOException {
         try {
             byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
@@ -428,6 +450,7 @@ public final class WebServer {
         }
     }
 
+    // Use the configured public URL when generating absolute links for search engines.
     private static String publicBaseUrl() {
         String configured = System.getenv().getOrDefault("PUBLIC_BASE_URL", "").trim();
         if (!configured.isBlank()) return configured.endsWith("/") ? configured : configured + "/";
@@ -436,6 +459,7 @@ public final class WebServer {
         return "http://localhost:" + PORT + "/";
     }
 
+    // Extract curated city URLs and list them in sitemap XML; escape query-string characters for valid XML.
     private static String createSitemap() throws IOException {
         List<String> urls = new ArrayList<>();
         String baseUrl = publicBaseUrl();
@@ -459,11 +483,13 @@ public final class WebServer {
         return xml.append("</urlset>\n").toString();
     }
 
+    // Escape reserved XML characters rather than inserting raw URL text into the sitemap.
     private static String escapeXml(String value) {
         return value.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
                 .replace("\"", "&quot;").replace("'", "&apos;");
     }
 
+    // Reuse XML escaping for text embedded in generated HTML.
     private static String escapeHtml(String value) {
         return value.replace("&", "&amp;").replace("\"", "&quot;").replace("<", "&lt;").replace(">", "&gt;");
     }
